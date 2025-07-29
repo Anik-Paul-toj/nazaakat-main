@@ -22,7 +22,7 @@ const Header = () => {
               "text-4xl lg:text-[64px] lg:leading-[64px] mb-5 lg:mb-8 text-theme-heading",
             ])}
           >
-            FIND CLOTHES THAT MATCHES YOUR STYLE
+            DISCOVER BEAUTIFUL RESIN JEWELLERY
           </motion.h2>
           <motion.p
             initial={{ y: "100px", opacity: 0 }}
@@ -31,8 +31,8 @@ const Header = () => {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-theme-sub-heading text-sm lg:text-base mb-6 lg:mb-8 max-w-[545px]"
           >
-            Browse through our diverse range of meticulously crafted garments,
-            designed to bring out your individuality and cater to your sense of
+            Explore our collection of handcrafted resin jewellery pieces,
+            each uniquely designed to add elegance and charm to your personal
             style.
           </motion.p>
           <motion.div
@@ -59,31 +59,31 @@ const Header = () => {
               <span className="font-bold text-2xl md:text-xl lg:text-3xl xl:text-[40px] xl:mb-2">
                 <AnimatedCounter from={0} to={200} />+
               </span>
-              <span className="text-xs xl:text-base text-black/60 text-nowrap">
-                International Brands
+              <span className="text-xs xl:text-base text-theme-sub-heading text-nowrap">
+                Unique Designs
               </span>
             </div>
             <Separator
-              className="ml-6 md:ml-0 h-12 md:h-full bg-black/10"
+              className="ml-6 md:ml-0 h-12 md:h-full bg-theme-primary-dark"
               orientation="vertical"
             />
             <div className="flex flex-col ml-6 md:ml-0">
               <span className="font-bold text-2xl md:text-xl lg:text-3xl xl:text-[40px] xl:mb-2">
                 <AnimatedCounter from={0} to={2000} />+
               </span>
-              <span className="text-xs xl:text-base text-black/60 text-nowrap">
-                High-Quality Products
+              <span className="text-xs xl:text-base text-theme-sub-heading text-nowrap">
+                Handcrafted Pieces
               </span>
             </div>
             <Separator
-              className="hidden sm:block sm:h-12 md:h-full ml-6 md:ml-0 bg-black/10"
+              className="hidden sm:block sm:h-12 md:h-full ml-6 md:ml-0 bg-theme-primary-dark"
               orientation="vertical"
             />
             <div className="flex flex-col w-full text-center sm:w-auto sm:text-left mt-3 sm:mt-0 sm:ml-6 md:ml-0">
               <span className="font-bold text-2xl md:text-xl lg:text-3xl xl:text-[40px] xl:mb-2">
                 <AnimatedCounter from={0} to={3000} />+
               </span>
-              <span className="text-xs xl:text-base text-black/60 text-nowrap">
+              <span className="text-xs xl:text-base text-theme-sub-heading text-nowrap">
                 Happy Customers
               </span>
             </div>

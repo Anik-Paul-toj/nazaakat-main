@@ -77,8 +77,8 @@ const Footer = () => {
                 NAZAAKAT
               </h1>
               <p className="text-theme-sub-heading text-sm mb-9">
-                We have clothes that suits your style and which you’re proud to
-                wear. From women to men.
+                Beautiful handcrafted resin jewellery that adds elegance to your style.
+                Unique designs created with love and creativity.
               </p>
               <div className="flex items-center">
                 {socialsData.map((social) => (
@@ -103,20 +103,20 @@ const Footer = () => {
           <hr className="h-[1px] border-t-theme-primary-dark mb-6" />
           <div className="flex flex-col sm:flex-row justify-center sm:justify-between items-center mb-2">
             <p className="text-sm text-center sm:text-left text-theme-sub-heading mb-4 sm:mb-0 sm:mr-1">
-              Nazaakat © Made by{" "}
+              Nazaakat © Jewellery by{" "}
               <Link
-                href="https://github.com/mohammadoftadeh"
+                href="#"
                 className="text-black font-medium"
               >
-                Mohammad Oftadeh
+                Anuja
               </Link>
               {", "}
-              Designed by{" "}
+              Developed by{" "}
               <Link
-                href="https://www.figma.com/@hamzauix"
+                href="#"
                 className="text-black font-medium"
               >
-                Hamza Naeem
+                ERROR503 Team
               </Link>
             </p>
             <div className="flex items-center">

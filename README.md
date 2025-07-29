@@ -2,7 +2,7 @@
 
 # Nazaakat
 
-Nazaakat is an open-source project that converts a Figma design of an e-commerce website into a fully responsive front-end application. It utilizes **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, **Redux**, **Framer Motion**, and **ShadCN UI** to deliver a modern, scalable, and optimized solution based on industry standards.
+Nazaakat is a catalogue website for a jewellery brand that creates beautiful jewellery pieces out of resin. Founded by **Anuja**, this brand showcases unique handcrafted resin jewellery designs through a modern, responsive e-commerce platform. The website is developed by **ERROR503 Team** and utilizes **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, **Redux**, **Framer Motion**, and **ShadCN UI** to deliver a modern, scalable, and optimized solution.
 
 ## Table of Contents
 
@@ -22,7 +22,7 @@ Nazaakat is an open-source project that converts a Figma design of an e-commerce
 
 ## Overview
 
-Nazaakat bridges the gap between design and development by converting Figma designs into production-ready code. The project follows best practices for **SEO**, **performance optimization**, and **accessibility**, making it a perfect foundation for developers looking to create scalable and maintainable e-commerce front-ends.
+Nazaakat bridges the gap between traditional jewellery retail and modern e-commerce by providing a beautiful catalogue platform for resin jewellery. The project follows best practices for **SEO**, **performance optimization**, and **accessibility**, making it a perfect showcase for Anuja's unique resin jewellery creations while providing customers with an excellent shopping experience.
 
 ## Demo
 
@@ -54,7 +54,7 @@ Check out the live demo: [Nazaakat Demo](https://next-ecommerce-nazaakat.vercel.
 
 ## Installation
 
-To get started with Nazaakat locally, follow these steps:
+To get started with Nazaakat jewellery catalogue locally, follow these steps:
 
 1. **Clone the repository:**
 
@@ -91,7 +91,8 @@ To get started with Nazaakat locally, follow these steps:
 - To explore or modify the code, navigate through the `components`, `features`, and `app` directories.
 - The shopping cart logic is managed using **Redux**. You can find the store configuration and cart actions in the `src/lib/features` directory.
 - **ShadCN UI** components are used across the app. They can be customized in the `src/components/ui` directory.
-- You can easily modify and extend the project to suit your needs, whether for personal use or professional projects.
+- The catalogue showcases Anuja's resin jewellery collection with detailed product pages and smooth shopping experience.
+- You can easily modify and extend the project to add more jewellery categories or enhance the shopping experience.
 
 ## Project Structure
 
@@ -121,17 +122,13 @@ Nazaakat/
 
 ## Contributing
 
-Contributions are welcome! If you'd like to contribute, Please follow these steps to contribute to Nazaakat:
+This project is developed by **ERROR503 Team** for Anuja's resin jewellery brand. For any technical inquiries or collaboration opportunities, please contact the development team.
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature-name`).
-3. Make your changes.
-4. Push to the branch (`git push origin feature/your-feature-name`).
-5. Open a pull request.
+
 
 ## Issues
 
-Feel free to submit issues for any bugs, feature requests, or general questions related to the project. You can also reach out via [email](mailto:mr.mohammadoftadeh@gmail.com) for support.
+For any technical issues or feature requests related to the website, please contact the ERROR503 Team. For jewellery-related inquiries, please contact Anuja directly.
 
 ## License
 
@@ -139,8 +136,10 @@ This project is licensed under the MIT License - see the [LICENSE](https://opens
 
 ## Contact
 
-Feel free to reach out to:
+**Jewellery Brand Owner:**
+- **Name**: Anuja
+- **Brand**: Nazaakat - Resin Jewellery
 
-- **Name**: Mohammad Oftadeh
-- **Email**: [mr.mohammadoftadeh@gmail.com](mailto:mr.mohammadoftadeh@gmail.com)
-- **GitHub**: [https://github.com/mohammadoftadeh](https://github.com/mohammadoftadeh)
+**Development Team:**
+- **Team**: ERROR503 Team
+- **Project**: Nazaakat Jewellery Catalogue Website
