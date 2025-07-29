@@ -63,8 +63,8 @@ const data: NavMenu = [
   {
     id: 4,
     type: "MenuItem",
-    label: "Brands",
-    url: "/shop#brands",
+    label: "WhatsApp",
+    url: "https://wa.me/918240908096",
     children: [],
   },
 ];

@@ -13,9 +13,17 @@ type MenuItemProps = {
 };
 
 export function MenuItem({ label, url }: MenuItemProps) {
+  const isExternalLink = url?.startsWith('http');
+  
   return (
     <NavigationMenuItem>
-      <Link href={url ?? "/"} legacyBehavior passHref>
+      <Link 
+        href={url ?? "/"} 
+        legacyBehavior 
+        passHref
+        target={isExternalLink ? "_blank" : undefined}
+        rel={isExternalLink ? "noopener noreferrer" : undefined}
+      >
         <NavigationMenuLink
           className={cn([navigationMenuTriggerStyle(), "font-normal px-3 text-theme-heading"])}
         >
