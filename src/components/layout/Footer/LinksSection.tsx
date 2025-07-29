@@ -5,32 +5,6 @@ import { cn } from "@/lib/utils";
 
 const footerLinksData: FooterLinks[] = [
   {
-    id: 1,
-    title: "company",
-    children: [
-      {
-        id: 11,
-        label: "about",
-        url: "#",
-      },
-      {
-        id: 12,
-        label: "features",
-        url: "#",
-      },
-      {
-        id: 13,
-        label: "works",
-        url: "#",
-      },
-      {
-        id: 14,
-        label: "career",
-        url: "#",
-      },
-    ],
-  },
-  {
     id: 2,
     title: "help",
     children: [
@@ -82,32 +56,7 @@ const footerLinksData: FooterLinks[] = [
       },
     ],
   },
-  {
-    id: 4,
-    title: "resources",
-    children: [
-      {
-        id: 41,
-        label: "Free eBooks",
-        url: "#",
-      },
-      {
-        id: 42,
-        label: "development tutorial",
-        url: "#",
-      },
-      {
-        id: 43,
-        label: "How to - Blog",
-        url: "#",
-      },
-      {
-        id: 44,
-        label: "youtube playlist",
-        url: "#",
-      },
-    ],
-  },
+
 ];
 
 const LinksSection = () => {

@@ -92,10 +92,12 @@ const Footer = () => {
                 ))}
               </div>
             </div>
-            <div className="hidden lg:grid col-span-9 lg:grid-cols-4 lg:pl-10">
-              <LinksSection />
+            <div className="hidden lg:flex col-span-9 lg:justify-end lg:pl-20">
+              <div className="grid lg:grid-cols-2 lg:gap-16">
+                <LinksSection />
+              </div>
             </div>
-            <div className="grid lg:hidden grid-cols-2 sm:grid-cols-4">
+            <div className="grid lg:hidden grid-cols-2 sm:grid-cols-2">
               <LinksSection />
             </div>
           </nav>
