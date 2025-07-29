@@ -12,6 +12,7 @@ const config: Config = {
       fontFamily: {
         integralCF: ["var(--font-integralCF)"],
         satoshi: ["var(--font-satoshi)"],
+        comic: ["Comic Sans MS", "Comic Sans", "cursive"],
       },
       screens: {
         xs: "375px",
@@ -112,7 +113,7 @@ const config: Config = {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "slide-right-to-left": "slide-right-to-left 20s linear infinite",
+        "slide-right-to-left": "slide-right-to-left 40s linear infinite",
       },
     },
   },
