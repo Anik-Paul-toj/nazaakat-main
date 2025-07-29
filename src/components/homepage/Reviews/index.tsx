@@ -26,6 +26,15 @@ const Reviews = ({ data }: ReviewsProps) => {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const isClient = useIsClient();
 
+  // Auto-scroll effect
+  React.useEffect(() => {
+    if (!api) return;
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 3500); // 3.5 seconds per scroll
+    return () => clearInterval(interval);
+  }, [api]);
+
   React.useEffect(() => {
     if (!api) {
       return;

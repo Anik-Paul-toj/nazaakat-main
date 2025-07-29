@@ -71,8 +71,8 @@ const data: NavMenu = [
 
 const TopNavbar = () => {
   return (
-    <nav className="sticky top-0 bg-theme-primary z-20">
-      <div className="flex relative max-w-frame mx-auto items-center justify-between md:justify-start py-2 md:py-3 px-4 xl:px-0">
+    <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
+      <div className="flex relative max-w-frame mx-auto items-center justify-between md:justify-start py-3 md:py-4 px-4 xl:px-0">
         <div className="flex items-center">
           <div className="block md:hidden mr-4">
             <ResTopNavbar data={data} />
@@ -81,7 +81,7 @@ const TopNavbar = () => {
             href="/"
             className={cn([
               integralCF.className,
-              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-10 text-theme-heading",
+              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-10 text-theme-heading tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
             ])}
           >
             NAZAAKAT
@@ -101,7 +101,7 @@ const TopNavbar = () => {
             ))}
           </NavigationMenuList>
         </NavigationMenu>
-        <InputGroup className="hidden md:flex bg-theme-primary-light mr-3 lg:mr-10">
+        <InputGroup className="hidden md:flex bg-theme-primary-light/80 border border-theme-primary-dark rounded-lg shadow-sm mr-3 lg:mr-10">
           <InputGroup.Text>
             <Image
               priority
