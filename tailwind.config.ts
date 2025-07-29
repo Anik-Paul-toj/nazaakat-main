@@ -103,10 +103,10 @@ const config: Config = {
         },
         "slide-right-to-left": {
           "0%": {
-            transform: "translateX(0)",
+            transform: "translateX(100%)",
           },
           "100%": {
-            transform: "translateX(-50%)",
+            transform: "translateX(-100%)",
           },
         },
       },

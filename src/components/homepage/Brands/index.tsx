@@ -6,8 +6,20 @@ const Brands = () => {
   return (
     <div className="bg-theme-primary-dark overflow-hidden">
       <div className="max-w-frame mx-auto py-5 md:py-0 sm:px-4 xl:px-0">
-        <div className="relative flex items-center">
+        <div className="relative flex items-center overflow-hidden">
           <div className="flex animate-slide-right-to-left whitespace-nowrap">
+            <span className="text-2xl md:text-3xl lg:text-4xl font-black text-theme-heading my-5 md:my-11 mr-16 font-comic tracking-widest">
+              {text}
+            </span>
+            <span className="text-2xl md:text-3xl lg:text-4xl font-black text-theme-heading my-5 md:my-11 mr-16 font-comic tracking-widest">
+              {text}
+            </span>
+            <span className="text-2xl md:text-3xl lg:text-4xl font-black text-theme-heading my-5 md:my-11 mr-16 font-comic tracking-widest">
+              {text}
+            </span>
+            <span className="text-2xl md:text-3xl lg:text-4xl font-black text-theme-heading my-5 md:my-11 mr-16 font-comic tracking-widest">
+              {text}
+            </span>
             <span className="text-2xl md:text-3xl lg:text-4xl font-black text-theme-heading my-5 md:my-11 mr-16 font-comic tracking-widest">
               {text}
             </span>
