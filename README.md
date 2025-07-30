@@ -130,7 +130,7 @@ This project is licensed under the MIT License - see the [LICENSE](https://opens
 
 **Jewellery Brand Owner:**
 - **Name**: Anuja
-- **Brand**: Nazaakat - Resin Jewellery
+- **Brand**: Nazaakat
 
 **Development Team:**
 - **Team**: ERROR503
