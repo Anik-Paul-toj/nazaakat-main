@@ -13,7 +13,7 @@ const socialsData: SocialNetworks[] = [
   {
     id: 1,
     icon: <FaInstagram />,
-    url: "https://instagram.com/nazaakat_jewellery",
+    url: "https://instagram.com/nazaaakat.in",
   },
   {
     id: 2,
