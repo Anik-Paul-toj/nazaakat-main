@@ -111,9 +111,9 @@ export const topSellingData: Product[] = [
 export const relatedProductData: Product[] = [
   {
     id: 12,
-    title: "Polo with Contrast Trims",
-    srcUrl: "/images/pic12.png",
-    gallery: ["/images/pic12.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Vintage Resin Choker",
+    srcUrl: "/images/Demo.jpg",
+    gallery: ["/images/Demo.jpg", "/images/Demo (2).jpg", "/images/Demo (3).jpg"],
     price: 242,
     discount: {
       amount: 0,
@@ -123,9 +123,9 @@ export const relatedProductData: Product[] = [
   },
   {
     id: 13,
-    title: "Gradient Graphic T-shirt",
-    srcUrl: "/images/pic13.png",
-    gallery: ["/images/pic13.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Modern Resin Cuff",
+    srcUrl: "/images/Demo (2).jpg",
+    gallery: ["/images/Demo (2).jpg", "/images/Demo (3).jpg", "/images/Demo (4).jpg"],
     price: 145,
     discount: {
       amount: 0,
@@ -135,9 +135,9 @@ export const relatedProductData: Product[] = [
   },
   {
     id: 14,
-    title: "Polo with Tipping Details",
-    srcUrl: "/images/pic14.png",
-    gallery: ["/images/pic14.png"],
+    title: "Classic Resin Bangle",
+    srcUrl: "/images/Demo (3).jpg",
+    gallery: ["/images/Demo (3).jpg"],
     price: 180,
     discount: {
       amount: 0,
@@ -147,9 +147,9 @@ export const relatedProductData: Product[] = [
   },
   {
     id: 15,
-    title: "Black Striped T-shirt",
-    srcUrl: "/images/pic15.png",
-    gallery: ["/images/pic15.png"],
+    title: "Trendy Resin Hoops",
+    srcUrl: "/images/Demo (4).jpg",
+    gallery: ["/images/Demo (4).jpg"],
     price: 150,
     discount: {
       amount: 0,
