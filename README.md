@@ -2,7 +2,8 @@
 
 # Nazaakat
 
-Nazaakat is a catalogue website for a jewellery brand that creates beautiful jewellery pieces out of resin. Founded by **Anuja**, this brand showcases unique handcrafted resin jewellery designs through a modern, responsive e-commerce platform. The website is developed by **ERROR503 Team** and utilizes **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, **Redux**, **Framer Motion**, and **ShadCN UI** to deliver a modern, scalable, and optimized solution.
+Nazaakat is a catalogue website for a jewellery brand that creates beautiful jewellery pieces out of resin. Founded by **Anuja**, this brand showcases unique handcrafted resin jewellery designs through a modern, responsive e-commerce platform. 
+The website is developed by **ERROR503 Team** and utilizes **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, **Redux**, **Framer Motion**, and **ShadCN UI** to deliver a modern, scalable, and optimized solution.
 
 ## Table of Contents
 
