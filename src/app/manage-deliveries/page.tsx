@@ -26,7 +26,7 @@ export default function ManageDeliveries() {
               <FaTruck className="text-xl text-theme-heading" />
             </div>
             <h3 className="font-semibold text-lg mb-2 text-theme-heading">Track Order</h3>
-            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Anuja via WhatsApp or Instagram to track your order</p>
+            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Nazaakat via WhatsApp or Instagram to track your order</p>
             <button className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors mt-auto">
               Track Now
             </button>
@@ -37,7 +37,7 @@ export default function ManageDeliveries() {
               <FaMapMarkerAlt className="text-xl text-theme-heading" />
             </div>
             <h3 className="font-semibold text-lg mb-2 text-theme-heading">Delivery Address</h3>
-            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Anuja to update your shipping addresses</p>
+            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Nazaakat to update your shipping addresses</p>
             <button className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors mt-auto">
               Manage Addresses
             </button>
@@ -48,7 +48,7 @@ export default function ManageDeliveries() {
               <FaClock className="text-xl text-theme-heading" />
             </div>
             <h3 className="font-semibold text-lg mb-2 text-theme-heading">Delivery Preferences</h3>
-            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Anuja to set your preferred delivery times and options</p>
+            <p className="text-theme-sub-heading mb-4 flex-grow">Contact Nazaakat to set your preferred delivery times and options</p>
             <button className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors mt-auto">
               Set Preferences
             </button>
@@ -68,12 +68,12 @@ export default function ManageDeliveries() {
             Need Help with Your Delivery?
           </h2>
           <p className="text-theme-sub-heading mb-6">
-            Contact Anuja directly via WhatsApp or Instagram for any delivery-related questions or issues.
+            Contact Nazaakat directly via WhatsApp or Instagram for any delivery-related questions or issues.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaWhatsapp className="mr-2" />
-              WhatsApp Anuja
+              WhatsApp Nazaakat
             </a>
             <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaInstagram className="mr-2" />

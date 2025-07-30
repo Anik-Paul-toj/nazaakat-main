@@ -12,22 +12,22 @@ export default function CustomerSupport() {
     {
       id: 1,
       question: "How do I place an order?",
-      answer: "Contact Anuja directly via WhatsApp or Instagram DM to place your order. Share the product details and your preferences, and she'll guide you through the process."
+              answer: "Contact Nazaakat directly via WhatsApp or Instagram DM to place your order. Share the product details and your preferences, and we'll guide you through the process."
     },
     {
       id: 2,
       question: "How do I make payments?",
-      answer: "Payments are handled directly through WhatsApp or Instagram. Anuja accepts various payment methods including UPI, bank transfer, and digital wallets."
+              answer: "Payments are handled directly through WhatsApp or Instagram. Nazaakat accepts various payment methods including UPI, bank transfer, and digital wallets."
     },
     {
       id: 3,
       question: "How do I track my order?",
-      answer: "Anuja will provide you with tracking updates via WhatsApp or Instagram. You'll receive regular updates about your order status and delivery."
+              answer: "Nazaakat will provide you with tracking updates via WhatsApp or Instagram. You'll receive regular updates about your order status and delivery."
     },
     {
       id: 4,
       question: "What is your return policy?",
-      answer: "We accept returns within 7 days of delivery if the item is in original condition. Contact Anuja directly via WhatsApp or Instagram to initiate a return."
+              answer: "We accept returns within 7 days of delivery if the item is in original condition. Contact Nazaakat directly via WhatsApp or Instagram to initiate a return."
     },
     {
       id: 5,
@@ -37,17 +37,17 @@ export default function CustomerSupport() {
     {
       id: 6,
       question: "Are your jewellery pieces handmade?",
-      answer: "Yes, all our resin jewellery pieces are handcrafted with love and creativity by Anuja. Each piece is unique and carefully made to order."
+              answer: "Yes, all our resin jewellery pieces are handcrafted with love and creativity by Nazaakat. Each piece is unique and carefully made to order."
     },
     {
       id: 7,
       question: "Can I customize my jewellery?",
-      answer: "Absolutely! Anuja offers custom designs based on your preferences. Contact her via WhatsApp or Instagram to discuss your custom requirements."
+              answer: "Absolutely! Nazaakat offers custom designs based on your preferences. Contact us via WhatsApp or Instagram to discuss your custom requirements."
     },
     {
       id: 8,
       question: "Do you ship internationally?",
-      answer: "Currently, we ship within India. For international shipping inquiries, please contact Anuja directly via WhatsApp or Instagram."
+              answer: "Currently, we ship within India. For international shipping inquiries, please contact Nazaakat directly via WhatsApp or Instagram."
     },
     {
       id: 9,
@@ -79,7 +79,7 @@ export default function CustomerSupport() {
               <FaWhatsapp className="text-2xl text-theme-heading" />
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">WhatsApp Support</h3>
-            <p className="text-theme-sub-heading mb-4">Chat with Anuja directly on WhatsApp</p>
+            <p className="text-theme-sub-heading mb-4">Chat with Nazaakat directly on WhatsApp</p>
             <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors inline-block">
               Chat on WhatsApp
             </a>

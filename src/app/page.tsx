@@ -178,7 +178,7 @@ export const reviewsData: Review[] = [
   {
     id: 3,
     user: "Aharna C.",
-    content: `"This resin necklace is a must-have for anyone who loves unique jewellery. The design is so creative and the craftsmanship is impeccable. I can see Anuja's artistic touch in every detail."`,
+    content: `"This resin necklace is a must-have for anyone who loves unique jewellery. The design is so creative and the craftsmanship is impeccable. I can see Nazaakat's artistic touch in every detail."`,
     rating: 5,
     date: "August 16, 2023",
   },

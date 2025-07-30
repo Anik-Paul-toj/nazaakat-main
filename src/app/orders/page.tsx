@@ -17,12 +17,12 @@ export default function Orders() {
             Need Help with Your Orders?
           </h2>
           <p className="text-theme-sub-heading mb-6">
-            Contact Anuja directly via WhatsApp or Instagram for any order-related questions or to place new orders.
+            Contact Nazaakat directly via WhatsApp or Instagram for any order-related questions or to place new orders.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaWhatsapp className="mr-2" />
-              WhatsApp Anuja
+              WhatsApp Nazaakat
             </a>
             <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaInstagram className="mr-2" />
@@ -47,7 +47,7 @@ export default function Orders() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">For New Orders</h3>
               <p className="text-theme-sub-heading mb-6 leading-relaxed">
-                Contact Anuja via WhatsApp or Instagram to place your order. She'll provide you with order confirmation and updates.
+                Contact Nazaakat via WhatsApp or Instagram to place your order. We'll provide you with order confirmation and updates.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="https://wa.me/1234567890" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
@@ -68,7 +68,7 @@ export default function Orders() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">For Existing Orders</h3>
               <p className="text-theme-sub-heading mb-6 leading-relaxed">
-                Message Anuja with your order details to get the latest status and tracking information.
+                Message Nazaakat with your order details to get the latest status and tracking information.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="https://wa.me/1234567890" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">

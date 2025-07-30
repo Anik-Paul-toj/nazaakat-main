@@ -39,7 +39,7 @@ export default function Payments() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">How Payments Work</h3>
               <p className="text-theme-sub-heading leading-relaxed">
-                All payments are handled directly through WhatsApp or Instagram. Anuja will provide you with payment details and confirm receipt.
+                All payments are handled directly through WhatsApp or Instagram. Nazaakat will provide you with payment details and confirm receipt.
               </p>
             </div>
 
@@ -50,7 +50,7 @@ export default function Payments() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">Payment Confirmation</h3>
               <p className="text-theme-sub-heading leading-relaxed">
-                Once payment is received, Anuja will confirm and begin processing your order. You'll receive updates via the same platform.
+                Once payment is received, Nazaakat will confirm and begin processing your order. You'll receive updates via the same platform.
               </p>
             </div>
           </div>
@@ -112,12 +112,12 @@ export default function Payments() {
             Need Help with Payments?
           </h2>
           <p className="text-theme-sub-heading mb-6">
-            Contact Anuja directly via WhatsApp or Instagram for any payment-related questions or issues.
+            Contact Nazaakat directly via WhatsApp or Instagram for any payment-related questions or issues.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaWhatsapp className="mr-2" />
-              WhatsApp Anuja
+              WhatsApp Nazaakat
             </a>
             <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaInstagram className="mr-2" />
