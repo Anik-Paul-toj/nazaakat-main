@@ -11,22 +11,22 @@ const footerLinksData: FooterLinks[] = [
       {
         id: 21,
         label: "customer support",
-        url: "#",
+        url: "/customer-support",
       },
       {
         id: 22,
         label: "delivery details",
-        url: "#",
+        url: "/delivery-details",
       },
       {
         id: 23,
         label: "terms & conditions",
-        url: "#",
+        url: "/terms-conditions",
       },
       {
         id: 24,
         label: "privacy policy",
-        url: "#",
+        url: "/privacy-policy",
       },
     ],
   },
@@ -42,17 +42,17 @@ const footerLinksData: FooterLinks[] = [
       {
         id: 32,
         label: "manage deliveries",
-        url: "#",
+        url: "/manage-deliveries",
       },
       {
         id: 33,
         label: "orders",
-        url: "#",
+        url: "/orders",
       },
       {
         id: 34,
         label: "payments",
-        url: "#",
+        url: "/payments",
       },
     ],
   },
