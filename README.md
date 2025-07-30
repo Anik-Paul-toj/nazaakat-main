@@ -42,15 +42,6 @@ Check out the live demo: [Nazaakat Demo](https://next-ecommerce-nazaakat.vercel.
 - **Performance Optimized**: Best practices followed for fast loading and interaction.
 - **Accessible**: Built with accessibility standards to provide an inclusive experience.
 
-## Technologies
-
-- **Next.js 14** - A popular React framework with built-in SSR and optimization.
-- **TypeScript** - A superset of JavaScript for strong typing and code consistency.
-- **Tailwind CSS** - A utility-first CSS framework for fast, responsive design.
-- **Redux** - A state management library used for the shopping cart and global app state.
-- **Framer Motion** - A library for animations and interactions in React.
-- **ShadCN UI** - A collection of beautiful, accessible, and customizable UI components.
-- **Figma** - The design tool used as the source of the project’s layout. The [Figma file](https://www.figma.com/community/file/1273571982885059508/e-commerce-website-template-freebie) designed by [Hamza Naeem](https://www.figma.com/@hamzauix)
 
 ## Installation
 
