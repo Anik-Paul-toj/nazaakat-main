@@ -37,7 +37,7 @@ const footerLinksData: FooterLinks[] = [
       {
         id: 31,
         label: "account",
-        url: "#",
+        url: "/login",
       },
       {
         id: 32,

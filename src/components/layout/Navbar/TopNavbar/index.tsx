@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
 import Link from "next/link";
@@ -13,6 +15,7 @@ import Image from "next/image";
 import InputGroup from "@/components/ui/input-group";
 import ResTopNavbar from "./ResTopNavbar";
 import CartBtn from "./CartBtn";
+import { useAuth } from "@/lib/hooks/useAuth";
 
 const data: NavMenu = [
   {
@@ -70,6 +73,8 @@ const data: NavMenu = [
 ];
 
 const TopNavbar = () => {
+  const { isAuthenticated, user, logout } = useAuth();
+  
   return (
     <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
       <div className="flex relative max-w-frame mx-auto items-center justify-between md:justify-start py-3 md:py-4 px-4 xl:px-0">
@@ -131,16 +136,62 @@ const TopNavbar = () => {
             />
           </Link>
           <CartBtn />
-          <Link href="/#signin" className="p-1">
-            <Image
-              priority
-              src="/icons/user.svg"
-              height={100}
-              width={100}
-              alt="user"
-              className="max-w-[22px] max-h-[22px]"
-            />
-          </Link>
+          {isAuthenticated ? (
+            <div className="relative group">
+              <button className="p-1 flex items-center space-x-1">
+                <Image
+                  priority
+                  src="/icons/user.svg"
+                  height={100}
+                  width={100}
+                  alt="user"
+                  className="max-w-[22px] max-h-[22px]"
+                />
+                <span className="hidden sm:block text-sm text-theme-heading">
+                  {user?.firstName || "User"}
+                </span>
+              </button>
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-theme-primary-dark/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="p-3 border-b border-theme-primary-dark/10">
+                  <p className="text-sm font-medium text-theme-heading">
+                    {user?.firstName} {user?.lastName}
+                  </p>
+                  <p className="text-xs text-theme-heading/60">{user?.email}</p>
+                </div>
+                <div className="p-2">
+                  <Link
+                    href="/profile"
+                    className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
+                  >
+                    Profile
+                  </Link>
+                  <Link
+                    href="/orders"
+                    className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
+                  >
+                    Orders
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <Link href="/login" className="p-1">
+              <Image
+                priority
+                src="/icons/user.svg"
+                height={100}
+                width={100}
+                alt="user"
+                className="max-w-[22px] max-h-[22px]"
+              />
+            </Link>
+          )}
         </div>
       </div>
     </nav>
