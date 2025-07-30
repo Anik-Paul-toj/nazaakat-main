@@ -75,8 +75,15 @@ const Reviews = ({ data }: ReviewsProps) => {
               transition={{ delay: 1.2, duration: 1.2 }}
               className={cn([
                 integralCF.className,
-                "text-[32px] leading-[36px] md:text-5xl capitalize mr-auto text-theme-heading",
+                "text-[32px] leading-[36px] md:text-5xl capitalize mr-auto",
               ])}
+              style={{
+                background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
+                backgroundSize: "200% 100%",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
             >
               OUR HAPPY CUSTOMERS
             </motion.h2>

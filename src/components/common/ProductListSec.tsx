@@ -27,8 +27,15 @@ const ProductListSec = ({ title, data, viewAllLink }: ProductListSecProps) => {
         transition={{ duration: 0.6 }}
         className={cn([
           integralCF.className,
-          "text-[32px] md:text-5xl mb-8 md:mb-14 capitalize text-theme-heading",
+          "text-[32px] md:text-5xl mb-8 md:mb-14 capitalize",
         ])}
+        style={{
+          background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
+          backgroundSize: "200% 100%",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+        }}
       >
         {title}
       </motion.h2>

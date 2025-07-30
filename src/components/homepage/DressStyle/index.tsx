@@ -15,8 +15,15 @@ const DressStyle = () => {
           transition={{ duration: 0.6 }}
           className={cn([
             integralCF.className,
-            "text-[32px] leading-[36px] md:text-5xl mb-8 md:mb-14 capitalize text-theme-heading",
+            "text-[32px] leading-[36px] md:text-5xl mb-8 md:mb-14 capitalize",
           ])}
+          style={{
+            background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
+            backgroundSize: "200% 100%",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+          }}
         >
           BROWSE BY CATEGORY
         </motion.h2>
@@ -35,7 +42,7 @@ const DressStyle = () => {
           <DressStyleCard
             title="Bracelets"
             url="/shop?category=bracelet"
-            className="md:max-w-[684px] h-[190px] bg-[url('/images/Bracelets.jpg')]"
+            className="md:max-w-[684px] h-[190px] bg-[url('/images/Bracelets.jpg')] bg-[center_top_-90px]"
           />
         </motion.div>
         <motion.div
@@ -48,7 +55,7 @@ const DressStyle = () => {
           <DressStyleCard
             title="Jhumkas"
             url="/shop?category=jhumkas"
-            className="md:max-w-[684px] h-[190px] bg-[url('/images/Jhumkas.jpg')]"
+            className="md:max-w-[684px] h-[190px] bg-[url('/images/Jhumkas.jpg')] bg-[center_top_-90px]"
           />
           <DressStyleCard
             title="Others"

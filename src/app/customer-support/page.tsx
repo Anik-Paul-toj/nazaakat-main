@@ -80,7 +80,7 @@ export default function CustomerSupport() {
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">WhatsApp Support</h3>
             <p className="text-theme-sub-heading mb-4">Chat with Nazaakat directly on WhatsApp</p>
-            <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors inline-block">
+            <a href="https://wa.me/918240908096" className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors inline-block">
               Chat on WhatsApp
             </a>
           </div>
@@ -91,7 +91,7 @@ export default function CustomerSupport() {
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">Instagram DM</h3>
             <p className="text-theme-sub-heading mb-4">Message us on Instagram</p>
-            <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors inline-block">
+            <a href="https://instagram.com/nazaaakat.in" className="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-colors inline-block">
               DM on Instagram
             </a>
           </div>

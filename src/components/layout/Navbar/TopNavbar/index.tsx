@@ -16,6 +16,7 @@ import InputGroup from "@/components/ui/input-group";
 import ResTopNavbar from "./ResTopNavbar";
 import CartBtn from "./CartBtn";
 import { useAuth } from "@/lib/hooks/useAuth";
+import * as motion from "framer-motion/client";
 
 const data: NavMenu = [
   {
@@ -86,8 +87,15 @@ const TopNavbar = () => {
             href="/"
             className={cn([
               integralCF.className,
-              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-10 text-theme-heading tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
+              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-10 tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
             ])}
+            style={{
+              background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
+              backgroundSize: "200% 100%",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
           >
             NAZAAKAT
           </Link>

@@ -115,11 +115,11 @@ export default function Payments() {
             Contact Nazaakat directly via WhatsApp or Instagram for any payment-related questions or issues.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
+            <a href="https://wa.me/918240908096" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaWhatsapp className="mr-2" />
               WhatsApp Nazaakat
             </a>
-            <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
+            <a href="https://instagram.com/nazaaakat.in" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaInstagram className="mr-2" />
               Instagram DM
             </a>

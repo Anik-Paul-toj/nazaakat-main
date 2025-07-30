@@ -20,11 +20,11 @@ export default function Orders() {
             Contact Nazaakat directly via WhatsApp or Instagram for any order-related questions or to place new orders.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://wa.me/1234567890" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
+            <a href="https://wa.me/918240908096" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaWhatsapp className="mr-2" />
               WhatsApp Nazaakat
             </a>
-            <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
+            <a href="https://instagram.com/nazaaakat.in" className="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition-colors flex items-center justify-center">
               <FaInstagram className="mr-2" />
               Instagram DM
             </a>
@@ -50,11 +50,11 @@ export default function Orders() {
                 Contact Nazaakat via WhatsApp or Instagram to place your order. We'll provide you with order confirmation and updates.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="https://wa.me/1234567890" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
+                <a href="https://wa.me/918240908096" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
                   <FaWhatsapp className="mr-2" />
                   WhatsApp
                 </a>
-                <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
+                <a href="https://instagram.com/nazaaakat.in" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
                   <FaInstagram className="mr-2" />
                   Instagram
                 </a>
@@ -71,11 +71,11 @@ export default function Orders() {
                 Message Nazaakat with your order details to get the latest status and tracking information.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="https://wa.me/1234567890" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
+                <a href="https://wa.me/918240908096" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
                   <FaWhatsapp className="mr-2" />
                   WhatsApp
                 </a>
-                <a href="https://instagram.com/nazaakat_jewellery" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
+                <a href="https://instagram.com/nazaaakat.in" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">
                   <FaInstagram className="mr-2" />
                   Instagram
                 </a>

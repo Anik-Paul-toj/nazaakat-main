@@ -184,7 +184,7 @@ export const reviewsData: Review[] = [
   },
   {
     id: 4,
-    user: "Isha G.",
+    user: "Ishaa G.",
     content: `"As someone who appreciates handmade jewellery, I love how each piece from Nazaakat is unique. The resin jewellery not only looks beautiful but also feels special knowing it's handcrafted with love."`,
     rating: 5,
     date: "August 17, 2023",

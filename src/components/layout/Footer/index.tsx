@@ -18,7 +18,7 @@ const socialsData: SocialNetworks[] = [
   {
     id: 2,
     icon: <FaWhatsapp />,
-    url: "https://wa.me/1234567890",
+    url: "https://wa.me/918240908096",
   },
 ];
 

@@ -217,8 +217,8 @@ export default function TermsConditions() {
                   If you have any questions about these Terms & Conditions, please contact us:
                 </p>
                 <div className="space-y-2 text-theme-sub-heading">
-                  <p>WhatsApp: +91 [Your WhatsApp Number]</p>
-                  <p>Instagram: @nazaakat_jewellery</p>
+                  <p>WhatsApp: +91 82409 08096</p>
+                  <p>Instagram: @nazaaakat.in</p>
                   <p>Email: anuja@nazaakat.com</p>
                   <p>Location: [Your City, State, India]</p>
                 </div>
