@@ -132,5 +132,5 @@ This project is licensed under the MIT License - see the [LICENSE](https://opens
 - **Brand**: Nazaakat - Resin Jewellery
 
 **Development Team:**
-- **Team**: ERROR503 Team
+- **Team**: ERROR503
 - **Project**: Nazaakat Jewellery Catalogue Website
