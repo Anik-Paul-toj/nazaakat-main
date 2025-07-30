@@ -18,7 +18,7 @@ const initialState: ProductsState = {
     name: "Brown",
     code: "bg-[#4F4631]",
   },
-  sizeSelection: "Large",
+  sizeSelection: "18\"",
 };
 
 export const productsSlice = createSlice({

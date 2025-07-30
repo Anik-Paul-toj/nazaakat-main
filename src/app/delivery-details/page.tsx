@@ -27,12 +27,12 @@ export default function DeliveryDetails() {
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">Standard Shipping</h3>
             <p className="text-theme-sub-heading mb-2">3-5 Business Days</p>
-            <p className="text-2xl font-bold text-theme-heading mb-4">$5.99</p>
-            <ul className="text-sm text-theme-sub-heading space-y-1">
-              <li>• Free on orders over $50</li>
-              <li>• Tracking included</li>
-              <li>• Insurance included</li>
-            </ul>
+            <p className="text-2xl font-bold text-theme-heading mb-4">₹299</p>
+                          <ul className="text-sm text-theme-sub-heading space-y-1">
+                <li>• Free on orders over ₹2000</li>
+                <li>• Tracking included</li>
+                <li>• Insurance included</li>
+              </ul>
           </div>
 
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 text-center">
@@ -41,7 +41,7 @@ export default function DeliveryDetails() {
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">Express Shipping</h3>
             <p className="text-theme-sub-heading mb-2">1-2 Business Days</p>
-            <p className="text-2xl font-bold text-theme-heading mb-4">$12.99</p>
+            <p className="text-2xl font-bold text-theme-heading mb-4">₹599</p>
             <ul className="text-sm text-theme-sub-heading space-y-1">
               <li>• Priority handling</li>
               <li>• Real-time tracking</li>
@@ -55,7 +55,7 @@ export default function DeliveryDetails() {
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">International</h3>
             <p className="text-theme-sub-heading mb-2">7-14 Business Days</p>
-            <p className="text-2xl font-bold text-theme-heading mb-4">$19.99</p>
+            <p className="text-2xl font-bold text-theme-heading mb-4">₹999</p>
             <ul className="text-sm text-theme-sub-heading space-y-1">
               <li>• Customs handling</li>
               <li>• International tracking</li>

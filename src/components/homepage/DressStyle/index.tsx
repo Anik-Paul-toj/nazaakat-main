@@ -29,12 +29,12 @@ const DressStyle = () => {
         >
           <DressStyleCard
             title="Pendant"
-            url="/shop#casual"
+            url="/shop?category=pendant"
             className="md:max-w-[260px] lg:max-w-[360px] xl:max-w-[407px] h-[190px] bg-[url('/images/Pendants.jpg')]"
           />
           <DressStyleCard
             title="Bracelets"
-            url="/shop#formal"
+            url="/shop?category=bracelet"
             className="md:max-w-[684px] h-[190px] bg-[url('/images/Bracelets.jpg')]"
           />
         </motion.div>
@@ -47,12 +47,12 @@ const DressStyle = () => {
         >
           <DressStyleCard
             title="Jhumkas"
-            url="/shop#party"
+            url="/shop?category=jhumkas"
             className="md:max-w-[684px] h-[190px] bg-[url('/images/Jhumkas.jpg')]"
           />
           <DressStyleCard
             title="Others"
-            url="/shop#gym"
+            url="/shop?category=others"
             className="md:max-w-[260px] lg:max-w-[360px] xl:max-w-[407px] h-[190px] bg-[url('/images/Others.jpg')]"
           />
         </motion.div>

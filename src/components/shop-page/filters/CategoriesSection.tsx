@@ -9,24 +9,20 @@ type Category = {
 
 const categoriesData: Category[] = [
   {
-    title: "T-shirts",
-    slug: "/shop?category=t-shirts",
+    title: "Pendant",
+    slug: "/shop?category=pendant",
   },
   {
-    title: "Shorts",
-    slug: "/shop?category=shorts",
+    title: "Bracelet",
+    slug: "/shop?category=bracelet",
   },
   {
-    title: "Shirts",
-    slug: "/shop?category=shirts",
+    title: "Jhumkas",
+    slug: "/shop?category=jhumkas",
   },
   {
-    title: "Hoodie",
-    slug: "/shop?category=hoodie",
-  },
-  {
-    title: "Jeans",
-    slug: "/shop?category=jeans",
+    title: "Others",
+    slug: "/shop?category=others",
   },
 ];
 

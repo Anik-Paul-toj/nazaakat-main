@@ -11,36 +11,31 @@ type FaqItem = {
   answer: string;
 };
 
-const faqsData: FaqItem[] = [
+const faqData: FaqItem[] = [
   {
-    question: "What is the material of the t-shirt?",
+    question: "What is the material of the jewelry piece?",
     answer:
-      "Provide details about the fabric type (e.g., cotton, polyester, blend), weight, and any specific features.",
+      "Our jewelry pieces are crafted from high-quality resin materials, ensuring durability and beautiful appearance.",
   },
   {
-    question: "What are the care instructions for the t-shirt?",
+    question: "What are the care instructions for the jewelry?",
     answer:
-      "Outline recommended washing, drying, and ironing methods to maintain quality and longevity.",
+      "To maintain the beauty of your resin jewelry, avoid exposure to harsh chemicals, store in a cool dry place, and clean gently with a soft cloth.",
   },
   {
-    question: "What is the design or print on the t-shirt made of?",
+    question: "What is the design or pattern on the jewelry made of?",
     answer:
-      "Explain the material used for the design (e.g., vinyl, screen print, embroidery) and its durability.",
+      "The designs are carefully crafted using premium resin materials and may include embedded elements, colors, and patterns for unique beauty.",
   },
   {
-    question: "Is the t-shirt unisex or designed for specific genders?",
+    question: "Is the jewelry suitable for all ages and genders?",
     answer:
-      "Indicate whether the shirt is suitable for both men and women or targeted towards a particular gender.",
+      "Our jewelry collection is designed to be versatile and suitable for various styles and preferences across different age groups.",
   },
   {
-    question: "What are the shipping options and costs?",
+    question: "What is the return policy for the jewelry?",
     answer:
-      "Provide information about shipping methods, estimated delivery times, and associated fees.",
-  },
-  {
-    question: "What is the return policy for the t-shirt?",
-    answer:
-      "Outline the return window, conditions, and refund or exchange procedures.",
+      "We offer a 30-day return policy for unused items in original packaging. Contact us via WhatsApp for return instructions.",
   },
 ];
 
@@ -51,7 +46,7 @@ const FaqContent = () => {
         Frequently asked questions
       </h3>
       <Accordion type="single" collapsible>
-        {faqsData.map((faq, idx) => (
+        {faqData.map((faq, idx) => (
           <AccordionItem key={idx} value={`item-${idx + 1}`}>
             <AccordionTrigger className="text-left">
               {faq.question}

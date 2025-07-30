@@ -7,20 +7,20 @@ export type SpecItem = {
 
 const specsData: SpecItem[] = [
   {
-    label: " Material composition",
-    value: "100% Cotton",
+    label: "Material composition",
+    value: "High-quality resin with embedded elements",
   },
   {
     label: "Care instructions",
-    value: "Machine wash warm, tumble dry",
+    value: "Clean gently with soft cloth, avoid harsh chemicals",
   },
   {
-    label: "Fit type",
-    value: "Classic Fit",
+    label: "Design type",
+    value: "Handcrafted resin jewelry",
   },
   {
-    label: "Pattern",
-    value: "Solid",
+    label: "Finish",
+    value: "Smooth polished surface",
   },
 ];
 
