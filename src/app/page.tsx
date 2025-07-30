@@ -9,9 +9,9 @@ import { Review } from "@/types/review.types";
 export const newArrivalsData: Product[] = [
   {
     id: 1,
-    title: "T-shirt with Tape Details",
-    srcUrl: "/images/pic1.png",
-    gallery: ["/images/pic1.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Elegant Resin Pendant",
+    srcUrl: "/images/Demo.jpg",
+    gallery: ["/images/Demo.jpg", "/images/Demo (2).jpg", "/images/Demo (3).jpg"],
     price: 120,
     discount: {
       amount: 0,
@@ -21,9 +21,9 @@ export const newArrivalsData: Product[] = [
   },
   {
     id: 2,
-    title: "Skinny Fit Jeans",
-    srcUrl: "/images/pic2.png",
-    gallery: ["/images/pic2.png"],
+    title: "Handcrafted Bracelet",
+    srcUrl: "/images/Demo (2).jpg",
+    gallery: ["/images/Demo (2).jpg"],
     price: 260,
     discount: {
       amount: 0,
@@ -33,9 +33,9 @@ export const newArrivalsData: Product[] = [
   },
   {
     id: 3,
-    title: "Chechered Shirt",
-    srcUrl: "/images/pic3.png",
-    gallery: ["/images/pic3.png"],
+    title: "Artistic Jhumka Set",
+    srcUrl: "/images/Demo (3).jpg",
+    gallery: ["/images/Demo (3).jpg"],
     price: 180,
     discount: {
       amount: 0,
@@ -45,9 +45,9 @@ export const newArrivalsData: Product[] = [
   },
   {
     id: 4,
-    title: "Sleeve Striped T-shirt",
-    srcUrl: "/images/pic4.png",
-    gallery: ["/images/pic4.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Unique Resin Necklace",
+    srcUrl: "/images/Demo (4).jpg",
+    gallery: ["/images/Demo (4).jpg", "/images/Demo (5).jpg", "/images/Demo (6).jpg"],
     price: 160,
     discount: {
       amount: 0,
@@ -60,9 +60,9 @@ export const newArrivalsData: Product[] = [
 export const topSellingData: Product[] = [
   {
     id: 5,
-    title: "Vertical Striped Shirt",
-    srcUrl: "/images/pic5.png",
-    gallery: ["/images/pic5.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Designer Resin Earrings",
+    srcUrl: "/images/Demo (5).jpg",
+    gallery: ["/images/Demo (5).jpg", "/images/Demo (6).jpg", "/images/Demo (7).jpg"],
     price: 232,
     discount: {
       amount: 0,
@@ -72,9 +72,9 @@ export const topSellingData: Product[] = [
   },
   {
     id: 6,
-    title: "Courage Graphic T-shirt",
-    srcUrl: "/images/pic6.png",
-    gallery: ["/images/pic6.png", "/images/pic10.png", "/images/pic11.png"],
+    title: "Handmade Resin Ring",
+    srcUrl: "/images/Demo (6).jpg",
+    gallery: ["/images/Demo (6).jpg", "/images/Demo (7).jpg", "/images/Demo (8).jpg"],
     price: 145,
     discount: {
       amount: 0,
@@ -84,9 +84,9 @@ export const topSellingData: Product[] = [
   },
   {
     id: 7,
-    title: "Loose Fit Bermuda Shorts",
-    srcUrl: "/images/pic7.png",
-    gallery: ["/images/pic7.png"],
+    title: "Artistic Resin Brooch",
+    srcUrl: "/images/Demo (7).jpg",
+    gallery: ["/images/Demo (7).jpg"],
     price: 80,
     discount: {
       amount: 0,
@@ -96,9 +96,9 @@ export const topSellingData: Product[] = [
   },
   {
     id: 8,
-    title: "Faded Skinny Jeans",
-    srcUrl: "/images/pic8.png",
-    gallery: ["/images/pic8.png"],
+    title: "Elegant Resin Anklet",
+    srcUrl: "/images/Demo (8).jpg",
+    gallery: ["/images/Demo (8).jpg"],
     price: 210,
     discount: {
       amount: 0,
