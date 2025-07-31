@@ -11,4 +11,10 @@ export type Product = {
   price: number;
   discount: Discount;
   rating: number;
+  // Additional fields from admin portal
+  color?: string;
+  tag?: 'Pendant' | 'Bracelets' | 'Jhumkas' | 'Others';
+  bestSelling?: boolean;
+  description?: string;
+  adminId?: string; // MongoDB _id from admin portal
 };

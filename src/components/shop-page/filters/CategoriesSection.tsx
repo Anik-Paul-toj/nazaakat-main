@@ -13,8 +13,8 @@ const categoriesData: Category[] = [
     slug: "/shop?category=pendant",
   },
   {
-    title: "Bracelet",
-    slug: "/shop?category=bracelet",
+    title: "Bracelets",
+    slug: "/shop?category=bracelets",
   },
   {
     title: "Jhumkas",

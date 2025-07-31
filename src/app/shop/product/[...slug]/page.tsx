@@ -1,7 +1,9 @@
+"use client";
+
 import {
-  newArrivalsData,
+  fallbackNewArrivalsData,
   relatedProductData,
-  topSellingData,
+  fallbackTopSellingData,
 } from "@/app/page";
 import ProductListSec from "@/components/common/ProductListSec";
 import BreadcrumbProduct from "@/components/product-page/BreadcrumbProduct";
@@ -11,8 +13,8 @@ import { Product } from "@/types/product.types";
 import { notFound } from "next/navigation";
 
 const data: Product[] = [
-  ...newArrivalsData,
-  ...topSellingData,
+  ...fallbackNewArrivalsData,
+  ...fallbackTopSellingData,
   ...relatedProductData,
 ];
 

@@ -41,7 +41,7 @@ const DressStyle = () => {
           />
           <DressStyleCard
             title="Bracelets"
-            url="/shop?category=bracelet"
+            url="/shop?category=bracelets"
             className="md:max-w-[684px] h-[190px] bg-[url('/images/Bracelets.jpg')] bg-[center_top_-90px]"
           />
         </motion.div>
