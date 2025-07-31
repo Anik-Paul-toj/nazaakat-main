@@ -1,0 +1,202 @@
+import { Product } from "@/types/product.types";
+import { Review } from "@/types/review.types";
+
+// Fallback demo data
+export const fallbackNewArrivalsData: Product[] = [
+  {
+    id: 1,
+    title: "Elegant Resin Pendant",
+    srcUrl: "/images/Demo.jpg",
+    gallery: ["/images/Demo.jpg", "/images/Demo (2).jpg", "/images/Demo (3).jpg"],
+    price: 120,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 4.5,
+  },
+  {
+    id: 2,
+    title: "Handcrafted Bracelet",
+    srcUrl: "/images/Demo (2).jpg",
+    gallery: ["/images/Demo (2).jpg"],
+    price: 260,
+    discount: {
+      amount: 0,
+      percentage: 20,
+    },
+    rating: 3.5,
+  },
+  {
+    id: 3,
+    title: "Artistic Jhumka Set",
+    srcUrl: "/images/Demo (3).jpg",
+    gallery: ["/images/Demo (3).jpg"],
+    price: 180,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 4.5,
+  },
+  {
+    id: 4,
+    title: "Unique Resin Necklace",
+    srcUrl: "/images/Demo (4).jpg",
+    gallery: ["/images/Demo (4).jpg", "/images/Demo (5).jpg", "/images/Demo (6).jpg"],
+    price: 160,
+    discount: {
+      amount: 0,
+      percentage: 30,
+    },
+    rating: 4.5,
+  },
+];
+
+export const fallbackTopSellingData: Product[] = [
+  {
+    id: 5,
+    title: "Designer Resin Earrings",
+    srcUrl: "/images/Demo (5).jpg",
+    gallery: ["/images/Demo (5).jpg", "/images/Demo (6).jpg", "/images/Demo (7).jpg"],
+    price: 232,
+    discount: {
+      amount: 0,
+      percentage: 20,
+    },
+    rating: 5.0,
+  },
+  {
+    id: 6,
+    title: "Handmade Resin Ring",
+    srcUrl: "/images/Demo (6).jpg",
+    gallery: ["/images/Demo (6).jpg", "/images/Demo (7).jpg", "/images/Demo (8).jpg"],
+    price: 145,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 4.0,
+  },
+  {
+    id: 7,
+    title: "Artistic Resin Brooch",
+    srcUrl: "/images/Demo (7).jpg",
+    gallery: ["/images/Demo (7).jpg"],
+    price: 80,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 3.0,
+  },
+  {
+    id: 8,
+    title: "Elegant Resin Anklet",
+    srcUrl: "/images/Demo (8).jpg",
+    gallery: ["/images/Demo (8).jpg"],
+    price: 210,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 4.5,
+  },
+];
+
+export const relatedProductData: Product[] = [
+  {
+    id: 12,
+    title: "Vintage Resin Choker",
+    srcUrl: "/images/Demo.jpg",
+    gallery: ["/images/Demo.jpg", "/images/Demo (2).jpg", "/images/Demo (3).jpg"],
+    price: 242,
+    discount: {
+      amount: 0,
+      percentage: 20,
+    },
+    rating: 4.0,
+  },
+  {
+    id: 13,
+    title: "Modern Resin Cuff",
+    srcUrl: "/images/Demo (2).jpg",
+    gallery: ["/images/Demo (2).jpg", "/images/Demo (3).jpg", "/images/Demo (4).jpg"],
+    price: 145,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 3.5,
+  },
+  {
+    id: 14,
+    title: "Classic Resin Bangle",
+    srcUrl: "/images/Demo (3).jpg",
+    gallery: ["/images/Demo (3).jpg"],
+    price: 180,
+    discount: {
+      amount: 0,
+      percentage: 0,
+    },
+    rating: 4.5,
+  },
+  {
+    id: 15,
+    title: "Trendy Resin Hoops",
+    srcUrl: "/images/Demo (4).jpg",
+    gallery: ["/images/Demo (4).jpg"],
+    price: 150,
+    discount: {
+      amount: 0,
+      percentage: 30,
+    },
+    rating: 5.0,
+  },
+];
+
+export const reviewsData: Review[] = [
+  {
+    id: 1,
+    user: "Aniket D.",
+    content:
+      '"Finding jewellery that matches my style was always difficult until I discovered Nazaakat. The resin jewellery pieces are absolutely stunning and each piece tells a unique story."',
+    rating: 5,
+    date: "August 14, 2023",
+  },
+  {
+    id: 2,
+    user: "Anik P.",
+    content: `"I'm amazed by the quality and craftsmanship of the resin jewellery from Nazaakat. Every piece I've bought has been beautifully handcrafted and exceeded my expectations."`,
+    rating: 5,
+    date: "August 15, 2023",
+  },
+  {
+    id: 3,
+    user: "Aharna C.",
+    content: `"This resin necklace is a must-have for anyone who loves unique jewellery. The design is so creative and the craftsmanship is impeccable. I can see Nazaakat's artistic touch in every detail."`,
+    rating: 5,
+    date: "August 16, 2023",
+  },
+  {
+    id: 4,
+    user: "Ishaa G.",
+    content: `"As someone who appreciates handmade jewellery, I love how each piece from Nazaakat is unique. The resin jewellery not only looks beautiful but also feels special knowing it's handcrafted with love."`,
+    rating: 5,
+    date: "August 17, 2023",
+  },
+  {
+    id: 5,
+    user: "Priya S.",
+    content: `"The resin jewellery from Nazaakat is a perfect blend of creativity and elegance. Each piece is like wearing a work of art that reflects the passion and skill of the creator."`,
+    rating: 5,
+    date: "August 18, 2023",
+  },
+  {
+    id: 6,
+    user: "Riya M.",
+    content: `"I absolutely love my resin jewellery from Nazaakat! The designs are unique and the quality is outstanding. As someone who values handmade pieces, I appreciate the attention to detail in every creation."`,
+    rating: 5,
+    date: "August 19, 2023",
+  },
+]; 

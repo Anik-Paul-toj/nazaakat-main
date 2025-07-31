@@ -4,7 +4,7 @@ import {
   fallbackNewArrivalsData,
   relatedProductData,
   fallbackTopSellingData,
-} from "@/app/page";
+} from "@/data/demoData";
 import ProductListSec from "@/components/common/ProductListSec";
 import BreadcrumbProduct from "@/components/product-page/BreadcrumbProduct";
 import Header from "@/components/product-page/Header";
