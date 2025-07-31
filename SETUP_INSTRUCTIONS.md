@@ -9,8 +9,6 @@ This guide will help you connect the Nazaakat Admin Portal with the Frontend to 
 3. **MongoDB Atlas**: Database configured and accessible
 4. **Cloudinary**: Image storage configured
 
-## 🚀 Step-by-Step Setup
-
 ### Step 1: Start Admin Portal
 
 ```bash
