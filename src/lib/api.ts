@@ -1,7 +1,7 @@
 // API service for Nazaakat frontend
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 
   (process.env.NODE_ENV === 'production' 
-    ? 'https://nazaakat-admin.vercel.app/api'  // Update this with your actual admin portal URL
+    ? 'https://mynazaakat.vercel.app/api'  // Update this with your actual admin portal URL
     : 'http://localhost:3000/api');
 
 export interface AdminProduct {
