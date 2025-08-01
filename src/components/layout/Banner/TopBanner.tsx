@@ -7,12 +7,21 @@ import React, { useState } from "react";
 import ScratchCardModal from "@/components/common/ScratchCardModal";
 
 const TopBanner = () => {
+  const [isVisible, setIsVisible] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleCloseBanner = () => {
+    setIsVisible(false);
+  };
 
   const handleScratchClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsModalOpen(true);
   };
+
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <div className="bg-theme-primary-dark text-theme-heading text-center py-2 px-2 sm:px-4 xl:px-0">
@@ -32,6 +41,7 @@ const TopBanner = () => {
           size="icon"
           type="button"
           aria-label="close banner"
+          onClick={handleCloseBanner}
         >
           <Image
             priority
