@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useAuth } from './useAuth';
+import { useAuthContext } from '@/lib/context/AuthContext';
 
 interface WishlistItem {
   _id: string;
@@ -23,7 +23,7 @@ interface WishlistItem {
 }
 
 export const useWishlist = () => {
-  const { isAuthenticated, addToWishlist, removeFromWishlist, getWishlist, user } = useAuth();
+  const { isAuthenticated, addToWishlist, removeFromWishlist, getWishlist, user } = useAuthContext();
   const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

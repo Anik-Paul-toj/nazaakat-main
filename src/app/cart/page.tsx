@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { useAuthContext } from "@/lib/context/AuthContext";
 import { useWishlist } from "@/lib/hooks/useWishlist";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 
 export default function CartPage() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user } = useAuthContext();
   const { wishlistItems, isLoading, error, fetchWishlist } = useWishlist();
 
   // Redirect to login if not authenticated

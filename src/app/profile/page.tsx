@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 import { integralCF, satoshi } from "@/styles/fonts";
 import { Button } from "@/components/ui/button";
 import InputGroup from "@/components/ui/input-group";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { useAuthContext } from "@/lib/context/AuthContext";
 import { useProfile } from "@/lib/hooks/useProfile";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ProfileUpdateRequest } from "@/types/auth.types";
 
 const ProfilePage = () => {
-  const { user, isAuthenticated, isLoading, logout, updateUserData } = useAuth();
+  const { user, isAuthenticated, isLoading, logout, updateUserData } = useAuthContext();
   const { loading, error, updateProfile, deleteAccount } = useProfile();
   const router = useRouter();
   

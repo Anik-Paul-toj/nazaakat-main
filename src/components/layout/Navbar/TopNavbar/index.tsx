@@ -16,7 +16,7 @@ import Image from "next/image";
 import InputGroup from "@/components/ui/input-group";
 import ResTopNavbar from "./ResTopNavbar";
 import CartBtn from "./CartBtn";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { useAuthContext } from "@/lib/context/AuthContext";
 
 const data: NavMenu = [
   {
@@ -74,7 +74,7 @@ const data: NavMenu = [
 ];
 
 const TopNavbar = () => {
-  const { isAuthenticated, user, logout, isLoading } = useAuth();
+  const { isAuthenticated, user, logout, isLoading } = useAuthContext();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);

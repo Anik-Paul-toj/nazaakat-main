@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Product } from "@/types/product.types";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { useAuthContext } from "@/lib/context/AuthContext";
 import { useWishlist } from "@/lib/hooks/useWishlist";
 import { useRouter } from "next/navigation";
 
 const AddToCardSection = ({ data }: { data: Product }) => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuthContext();
   const { addProduct, removeProduct, isInWishlist } = useWishlist();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);

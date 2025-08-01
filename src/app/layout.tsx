@@ -6,6 +6,7 @@ import TopNavbar from "@/components/layout/Navbar/TopNavbar";
 import Footer from "@/components/layout/Footer";
 import HolyLoader from "holy-loader";
 import Providers from "./providers";
+import { AuthProvider } from "@/lib/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Nazaakat",
@@ -26,10 +27,12 @@ export default function RootLayout({
       <body className={satoshi.className}>
         <HolyLoader color="#868686" />
         <TopBanner />
-        <Providers>
-          <TopNavbar />
-          {children}
-        </Providers>
+        <AuthProvider>
+          <Providers>
+            <TopNavbar />
+            {children}
+          </Providers>
+        </AuthProvider>
         <Footer />
       </body>
     </html>

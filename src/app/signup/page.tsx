@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 import InputGroup from "@/components/ui/input-group";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/hooks/useAuth";
+import { useAuthContext } from "@/lib/context/AuthContext";
 
 const SignupPage = () => {
   const router = useRouter();
-  const { signup, isAuthenticated } = useAuth();
+  const { signup, isAuthenticated } = useAuthContext();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
@@ -50,7 +50,8 @@ const SignupPage = () => {
         password: formData.password,
       });
       if (result.success) {
-        router.push("/");
+        // Navigation after successful signup
+        router.replace("/");
       } else {
         setError(result.error || "Signup failed");
       }

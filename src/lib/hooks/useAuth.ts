@@ -69,6 +69,43 @@ export const useAuth = () => {
     }
   }, []);
 
+  // Listen for storage changes across tabs/windows
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'auth_token' || e.key === 'user_data') {
+        const token = localStorage.getItem('auth_token');
+        const userData = localStorage.getItem('user_data');
+        
+        if (token && userData) {
+          try {
+            const user = JSON.parse(userData);
+            setAuthState({
+              user,
+              isAuthenticated: true,
+              isLoading: false,
+            });
+          } catch (error) {
+            console.error('Invalid stored user data:', error);
+            setAuthState({
+              user: null,
+              isAuthenticated: false,
+              isLoading: false,
+            });
+          }
+        } else {
+          setAuthState({
+            user: null,
+            isAuthenticated: false,
+            isLoading: false,
+          });
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
   const login = async (email: string, password: string) => {
     setAuthState(prev => ({ ...prev, isLoading: true }));
     
@@ -125,16 +162,25 @@ export const useAuth = () => {
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('user_data', JSON.stringify(data.user));
         
-        // Update state immediately and force re-render
+        // Update state immediately with the new user data
         const newAuthState = {
           user: data.user,
           isAuthenticated: true,
           isLoading: false,
         };
-        setAuthState(newAuthState);
         
-        // Force a small delay to ensure all components update
-        await new Promise(resolve => setTimeout(resolve, 50));
+        // Use a callback to ensure state is updated immediately
+        setAuthState(() => newAuthState);
+        
+        // Dispatch a custom storage event to trigger other components to update
+        window.dispatchEvent(new StorageEvent('storage', {
+          key: 'auth_token',
+          newValue: data.token,
+          storageArea: localStorage
+        }));
+        
+        // Force a small delay to ensure all components update and re-render
+        await new Promise(resolve => setTimeout(resolve, 100));
         
         return { success: true };
       } else {
