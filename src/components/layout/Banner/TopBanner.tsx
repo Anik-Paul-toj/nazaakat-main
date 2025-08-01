@@ -1,17 +1,30 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import ScratchCardModal from "@/components/common/ScratchCardModal";
 
 const TopBanner = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleScratchClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsModalOpen(true);
+  };
+
   return (
     <div className="bg-theme-primary-dark text-theme-heading text-center py-2 px-2 sm:px-4 xl:px-0">
       <div className="relative max-w-frame mx-auto">
         <p className="text-xs sm:text-sm">
-          Sign up and get 20% off to your first order.{" "}
-          <Link href="/signup" className="underline font-medium">
-            Sign Up Now
-          </Link>
+          Scratch and Get upto 5% Off{" "}
+          <button 
+            onClick={handleScratchClick}
+            className="underline font-medium hover:opacity-80 transition-opacity"
+          >
+            Scratch Now
+          </button>
         </p>
         <Button
           variant="ghost"
@@ -29,6 +42,12 @@ const TopBanner = () => {
           />
         </Button>
       </div>
+      
+      {/* Scratch Card Modal */}
+      <ScratchCardModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </div>
   );
 };
