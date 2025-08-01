@@ -17,6 +17,25 @@ interface User {
   updatedAt?: Date;
 }
 
+interface WishlistItem {
+  _id: string;
+  name: string;
+  color: string;
+  tag: string;
+  mrp: number;
+  discountedPrice: number;
+  photos: Array<{
+    public_id: string;
+    url: string;
+    secure_url: string;
+    width?: number;
+    height?: number;
+    format?: string;
+    resource_type?: string;
+  }>;
+  discountPercentage: number;
+}
+
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
@@ -28,7 +47,7 @@ interface AuthContextType {
   refreshAuth: () => void;
   addToWishlist: (productId: string) => Promise<{ success: boolean; error?: string }>;
   removeFromWishlist: (productId: string) => Promise<{ success: boolean; error?: string }>;
-  getWishlist: () => Promise<{ success: boolean; wishlist?: any[]; error?: string }>;
+  getWishlist: () => Promise<{ success: boolean; wishlist?: WishlistItem[]; error?: string }>;
 }
 
 interface SignupData {

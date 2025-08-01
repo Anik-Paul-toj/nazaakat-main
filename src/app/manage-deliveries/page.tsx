@@ -1,6 +1,6 @@
 import { integralCF } from "@/styles/fonts";
 import { cn } from "@/lib/utils";
-import { FaTruck, FaMapMarkerAlt, FaClock, FaCheckCircle, FaExclamationTriangle, FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { FaTruck, FaMapMarkerAlt, FaClock, FaWhatsapp, FaInstagram } from "react-icons/fa";
 
 export default function ManageDeliveries() {
   return (

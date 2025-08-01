@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
       try {
         query._id = { $ne: new ObjectId(exclude) };
       } catch (error) {
-        console.error('Invalid exclude ID:', exclude);
+        console.error('Invalid exclude ID:', exclude, error);
       }
     }
 

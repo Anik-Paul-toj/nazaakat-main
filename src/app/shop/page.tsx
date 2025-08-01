@@ -15,15 +15,7 @@ import Filters from "@/components/shop-page/filters";
 import { FiSliders } from "react-icons/fi";
 import { fallbackNewArrivalsData, relatedProductData, fallbackTopSellingData } from "@/data/demoData";
 import ProductCard from "@/components/common/ProductCard";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+import { Pagination } from "@/components/ui/pagination";
 import { useProducts } from "@/lib/hooks/useProducts";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 import { Product } from "@/types/product.types";
@@ -58,7 +50,7 @@ export default function ShopPage() {
     if (searchParams.get('page')) {
       router.replace(newUrl);
     }
-  }, [category, searchQuery, sortBy]); // Added sortBy to dependencies
+  }, [category, searchQuery, sortBy, searchParams, pathname, router]); // Added missing dependencies
   
   // Filter products based on category
   const getFilteredProducts = (): Product[] => {

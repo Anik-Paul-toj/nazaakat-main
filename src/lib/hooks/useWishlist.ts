@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuthContext } from '@/lib/context/AuthContext';
 
 interface WishlistItem {
@@ -34,7 +34,7 @@ export const useWishlist = () => {
   };
 
   // Fetch full wishlist with product details
-  const fetchWishlist = async () => {
+  const fetchWishlist = useCallback(async () => {
     if (!isAuthenticated) {
       setWishlistItems([]);
       return;
@@ -42,7 +42,7 @@ export const useWishlist = () => {
 
     setIsLoading(true);
     setError(null);
-    
+
     try {
       const result = await getWishlist();
       if (result.success) {
@@ -51,13 +51,12 @@ export const useWishlist = () => {
         setError(result.error || 'Failed to fetch wishlist');
       }
     } catch (err) {
+      console.error("Fetch wishlist error:", err);
       setError('Failed to fetch wishlist');
     } finally {
       setIsLoading(false);
     }
-  };
-
-  // Add product to wishlist
+  }, [isAuthenticated, getWishlist]);  // Add product to wishlist
   const addProduct = async (productId: string) => {
     if (!isAuthenticated) {
       return { success: false, error: 'Please login to add items to wishlist' };
@@ -71,6 +70,7 @@ export const useWishlist = () => {
       }
       return result;
     } catch (err) {
+      console.error("Add to wishlist error:", err);
       return { success: false, error: 'Failed to add to wishlist' };
     }
   };
@@ -89,6 +89,7 @@ export const useWishlist = () => {
       }
       return result;
     } catch (err) {
+      console.error("Remove from wishlist error:", err);
       return { success: false, error: 'Failed to remove from wishlist' };
     }
   };
@@ -109,7 +110,7 @@ export const useWishlist = () => {
     } else {
       setWishlistItems([]);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, fetchWishlist]);
 
   return {
     wishlistItems,

@@ -6,10 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import {
-  addToCart,
   CartItem,
   remove,
-  removeCartItem,
 } from "@/lib/features/carts/cartsSlice";
 import { useAppDispatch } from "@/lib/hooks/redux";
 

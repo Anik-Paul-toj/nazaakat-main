@@ -1,6 +1,6 @@
 import { integralCF } from "@/styles/fonts";
 import { cn } from "@/lib/utils";
-import { FaCreditCard, FaPaypal, FaApple, FaGoogle, FaShieldAlt, FaLock, FaHistory, FaPlus, FaWhatsapp, FaInstagram, FaCheckCircle } from "react-icons/fa";
+import { FaCreditCard, FaWhatsapp, FaInstagram, FaCheckCircle } from "react-icons/fa";
 
 export default function Payments() {
   return (

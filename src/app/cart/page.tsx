@@ -12,7 +12,7 @@ import { useWishlist } from "@/lib/hooks/useWishlist";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 
 export default function CartPage() {
-  const { isAuthenticated, user } = useAuthContext();
+  const { isAuthenticated } = useAuthContext();
   const { wishlistItems, isLoading, error, fetchWishlist } = useWishlist();
 
   // Redirect to login if not authenticated

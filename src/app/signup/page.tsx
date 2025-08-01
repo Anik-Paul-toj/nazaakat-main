@@ -56,6 +56,7 @@ const SignupPage = () => {
         setError(result.error || "Signup failed");
       }
     } catch (err) {
+      console.error("Signup error:", err);
       setError("An unexpected error occurred");
     } finally {
       setIsLoading(false);
