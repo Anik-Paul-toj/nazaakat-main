@@ -27,6 +27,8 @@ export default function ShopPage() {
   const category = searchParams.get('category');
   const searchQuery = searchParams.get('search');
   const pageParam = searchParams.get('page');
+  const bestsellersParam = searchParams.get('bestsellers');
+  const newArrivalsParam = searchParams.get('new-arrivals');
   
   const { products, loading } = useProducts(category || undefined, searchQuery || undefined);
   
@@ -50,25 +52,43 @@ export default function ShopPage() {
     if (searchParams.get('page')) {
       router.replace(newUrl);
     }
-  }, [category, searchQuery, sortBy, searchParams, pathname, router]); // Added missing dependencies
+  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, searchParams, pathname, router]); // Added newArrivalsParam
   
-  // Filter products based on category
+  // Filter products based on category, bestsellers, and new arrivals
   const getFilteredProducts = (): Product[] => {
-    if (!category) {
-      // Show all products if no category filter
-      return products.length > 0 ? products : [
+    let baseProducts: Product[];
+    
+    if (!category && !bestsellersParam && !newArrivalsParam) {
+      // Show all products if no filters
+      baseProducts = products.length > 0 ? products : [
+        ...relatedProductData.slice(1, 4),
+        ...fallbackNewArrivalsData.slice(1, 4),
+        ...fallbackTopSellingData.slice(1, 4),
+      ];
+    } else if (bestsellersParam === 'true') {
+      // Filter for bestsellers only
+      baseProducts = products.length > 0 
+        ? products.filter(product => product.bestSelling) 
+        : fallbackTopSellingData.slice(1, 4); // Use fallback bestselling data
+    } else if (newArrivalsParam === 'true') {
+      // Filter for new arrivals (products with adminId indicating they're from admin portal)
+      // or use fallback new arrivals data
+      baseProducts = products.length > 0 
+        ? products
+            .filter(product => product.adminId) // Products from admin portal are considered new
+            .sort((a, b) => new Date(b.adminId || '').getTime() - new Date(a.adminId || '').getTime()) // Sort by newest first
+            .slice(0, 12) // Limit to 12 newest items
+        : fallbackNewArrivalsData.slice(1, 4); // Use fallback new arrivals data
+    } else {
+      // Products are already filtered by category through the hook
+      baseProducts = products.length > 0 ? products : [
         ...relatedProductData.slice(1, 4),
         ...fallbackNewArrivalsData.slice(1, 4),
         ...fallbackTopSellingData.slice(1, 4),
       ];
     }
     
-    // Products are already filtered by the hook, just return them
-    return products.length > 0 ? products : [
-      ...relatedProductData.slice(1, 4),
-      ...fallbackNewArrivalsData.slice(1, 4),
-      ...fallbackTopSellingData.slice(1, 4),
-    ];
+    return baseProducts;
   };
 
   const filteredProducts = getFilteredProducts();
@@ -117,7 +137,11 @@ export default function ShopPage() {
   const sortedProducts = getSortedProducts(filteredProducts);
   const categoryTitle = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Jewelry Collection';
   const searchTitle = searchQuery ? `Search results for "${searchQuery}"` : '';
-  const pageTitle = searchQuery ? searchTitle : categoryTitle;
+  const bestsellersTitle = bestsellersParam === 'true' ? 'Bestsellers' : '';
+  const newArrivalsTitle = newArrivalsParam === 'true' ? 'New Arrivals' : '';
+  const pageTitle = searchQuery ? searchTitle : 
+                   (bestsellersParam === 'true' ? bestsellersTitle : 
+                   (newArrivalsParam === 'true' ? newArrivalsTitle : categoryTitle));
 
   // Pagination calculations
   const totalProducts = sortedProducts.length;
