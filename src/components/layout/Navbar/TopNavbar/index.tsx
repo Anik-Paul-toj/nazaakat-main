@@ -53,15 +53,15 @@ const data: NavMenu = [
   {
     id: 2,
     type: "MenuItem",
-    label: "On Sale",
-    url: "/shop#on-sale",
+    label: "Bestsellers",
+    url: "/shop?bestsellers=true",
     children: [],
   },
   {
     id: 3,
     type: "MenuItem",
     label: "New Arrivals",
-    url: "/shop#new-arrivals",
+    url: "/shop?new-arrivals=true",
     children: [],
   },
   {
