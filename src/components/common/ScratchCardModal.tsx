@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import ScratchCard from 'react-scratchcard-v4';
 import {
   Dialog,
@@ -24,8 +24,6 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
   const [couponCode, setCouponCode] = useState("");
   const [showCopiedMessage, setShowCopiedMessage] = useState(false);
   const [hasAlreadyScratched, setHasAlreadyScratched] = useState(false);
-  const [previousResult, setPreviousResult] = useState<{ won: boolean; code: string } | null>(null);
-  const scratchRef = useRef<any>(null);
 
   // Initialize the scratch card when modal opens
   useEffect(() => {
@@ -37,7 +35,6 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
         // User has already scratched - show previous result
         const result = JSON.parse(scratchData);
         setHasAlreadyScratched(true);
-        setPreviousResult(result);
         setHasWon(result.won);
         setCouponCode(result.code);
         setIsScratched(true);
@@ -72,6 +69,9 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
 
   // Create a canvas-based scratch surface image
   const createScratchSurfaceImage = () => {
+    // Only run on client side
+    if (typeof window === 'undefined') return '';
+    
     const canvas = document.createElement('canvas');
     canvas.width = 320;
     canvas.height = 200;
@@ -125,6 +125,9 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
   };
 
   const createConfettiEffect = () => {
+    // Only run on client side
+    if (typeof window === 'undefined') return;
+    
     const confettiCount = 50;
     
     for (let i = 0; i < confettiCount; i++) {
