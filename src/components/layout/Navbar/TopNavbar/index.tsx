@@ -330,7 +330,7 @@ const TopNavbar = () => {
                     alt="search"
                     className="mr-3"
                   />
-                  <span className="text-gray-700">Search for "{searchQuery}"</span>
+                  <span className="text-gray-700">Search for &ldquo;{searchQuery}&rdquo;</span>
                 </button>
               </div>
             )}

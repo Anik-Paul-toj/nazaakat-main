@@ -56,6 +56,23 @@ export const transformAdminProduct = (adminProduct: AdminProduct) => {
   };
 };
 
+// Product statistics interface
+interface ProductStats {
+  totalProducts: number;
+  bestSellingCount: number;
+  regularProducts: number;
+  categoryBreakdown: Array<{
+    _id: string;
+    count: number;
+    avgPrice: number;
+  }>;
+  priceRange: {
+    minPrice: number;
+    maxPrice: number;
+    avgPrice: number;
+  };
+}
+
 // API service class
 class ApiService {
   private baseUrl: string;
@@ -113,8 +130,8 @@ class ApiService {
   }
 
   // Get product statistics
-  async getProductStats(): Promise<any> {
-    const response = await this.request<any>('/products/stats');
+  async getProductStats(): Promise<ProductStats> {
+    const response = await this.request<ProductStats>('/products/stats');
     return response.data;
   }
 
