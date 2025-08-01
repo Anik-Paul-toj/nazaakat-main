@@ -8,7 +8,7 @@ import React from "react";
 
 const AddToCartBtn = ({ data }: { data: Product & { quantity: number } }) => {
   const dispatch = useAppDispatch();
-  const { sizeSelection, colorSelection } = useAppSelector(
+  const { colorSelection } = useAppSelector(
     (state: RootState) => state.products
   );
 
@@ -23,14 +23,14 @@ const AddToCartBtn = ({ data }: { data: Product & { quantity: number } }) => {
             name: data.title,
             srcUrl: data.srcUrl,
             price: data.price,
-            attributes: [sizeSelection, colorSelection.name],
+            attributes: [colorSelection.name],
             discount: data.discount,
             quantity: data.quantity,
           })
         )
       }
     >
-      Add to Cart
+      Add to Wishlist
     </button>
   );
 };

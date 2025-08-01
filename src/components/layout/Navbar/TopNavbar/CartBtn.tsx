@@ -9,7 +9,7 @@ const CartBtn = () => {
   const { cart } = useAppSelector((state: RootState) => state.carts);
 
   return (
-    <Link href="/cart" className="relative mr-[14px] p-1">
+    <Link href="/cart" className="relative mr-[14px] p-1" title="Wishlist">
       <svg
         width="22"
         height="22"

@@ -4,7 +4,6 @@ import { Product } from "@/types/product.types";
 import { integralCF } from "@/styles/fonts";
 import { cn } from "@/lib/utils";
 import ColorSelection from "./ColorSelection";
-import SizeSelection from "./SizeSelection";
 import AddToCardSection from "./AddToCardSection";
 
 const Header = ({ data }: { data: Product }) => {
@@ -62,8 +61,6 @@ const Header = ({ data }: { data: Product }) => {
           <hr className="h-[1px] border-t-black/10 mb-5" />
           <ColorSelection product={data} />
           <hr className="h-[1px] border-t-black/10 my-5" />
-          <SizeSelection />
-          <hr className="hidden md:block h-[1px] border-t-black/10 my-5" />
           <AddToCardSection data={data} />
         </div>
       </div>

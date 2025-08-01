@@ -4,7 +4,6 @@ import React from "react";
 import { PiTrashFill } from "react-icons/pi";
 import Image from "next/image";
 import Link from "next/link";
-import CartCounter from "@/components/ui/CartCounter";
 import { Button } from "../ui/button";
 import {
   addToCart,
@@ -61,76 +60,57 @@ const ProductCard = ({ data }: ProductCardProps) => {
             <PiTrashFill className="text-xl md:text-2xl text-red-600" />
           </Button>
         </div>
-        <div className="-mt-1">
-          <span className="text-black text-xs md:text-sm mr-1">Length:</span>
-          <span className="text-black/60 text-xs md:text-sm">
-            {data.attributes[0]}
-          </span>
-        </div>
         <div className="mb-auto -mt-1.5">
           <span className="text-black text-xs md:text-sm mr-1">Color:</span>
           <span className="text-black/60 text-xs md:text-sm">
-            {data.attributes[1]}
+            {data.attributes[0]}
           </span>
         </div>
         <div className="flex items-center flex-wrap justify-between">
           <div className="flex items-center space-x-[5px] xl:space-x-2.5">
             {data.discount.percentage > 0 ? (
-              <span className="font-bold text-black text-xl xl:text-2xl">
-                {`₹${Math.round(
-                  data.price - (data.price * data.discount.percentage) / 100
-                )}`}
-              </span>
+              <>
+                <span className="font-bold text-black text-xl xl:text-2xl">
+                  {`₹${Math.round(
+                    data.price - (data.price * data.discount.percentage) / 100
+                  )}`}
+                </span>
+                <span className="font-bold text-black/40 line-through text-xl xl:text-2xl">
+                  ₹{data.price}
+                </span>
+                <span className="font-medium text-[10px] xl:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
+                  {`-${data.discount.percentage}%`}
+                </span>
+              </>
             ) : data.discount.amount > 0 ? (
-              <span className="font-bold text-black text-xl xl:text-2xl">
-                {`₹${data.price - data.discount.amount}`}
-              </span>
-            ) : (
-              <span className="font-bold text-black text-xl xl:text-2xl">
-                ₹{data.price}
-              </span>
-            )}
-            {data.discount.percentage > 0 && (
-              <span className="font-bold text-black/40 line-through text-xl xl:text-2xl">
-                ₹{data.price}
-              </span>
-            )}
-            {data.discount.amount > 0 && (
-              <span className="font-bold text-black/40 line-through text-xl xl:text-2xl">
-                ₹{data.price}
-              </span>
-            )}
-            {data.discount.percentage > 0 ? (
-              <span className="font-medium text-[10px] xl:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
-                {`-${data.discount.percentage}%`}
-              </span>
-            ) : (
-              data.discount.amount > 0 && (
+              <>
+                <span className="font-bold text-black text-xl xl:text-2xl">
+                  {`₹${data.price - data.discount.amount}`}
+                </span>
+                <span className="font-bold text-black/40 line-through text-xl xl:text-2xl">
+                  ₹{data.price}
+                </span>
                 <span className="font-medium text-[10px] xl:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
                   {`-₹${data.discount.amount}`}
                 </span>
-              )
+              </>
+            ) : (
+              <span className="font-bold text-black text-xl xl:text-2xl">
+                ₹{data.price}
+              </span>
             )}
           </div>
-          <CartCounter
-            initialValue={data.quantity}
-            onAdd={() => dispatch(addToCart({ ...data, quantity: 1 }))}
-            onRemove={() =>
-              data.quantity === 1
-                ? dispatch(
-                    remove({
-                      id: data.id,
-                      attributes: data.attributes,
-                      quantity: data.quantity,
-                    })
-                  )
-                : dispatch(
-                    removeCartItem({ id: data.id, attributes: data.attributes })
-                  )
-            }
-            isZeroDelete
-            className="px-5 py-3 max-h-8 md:max-h-10 min-w-[105px] max-w-[105px] sm:max-w-32"
-          />
+          <Button
+            type="button"
+            className="bg-[#F5F5DC] hover:bg-[#F5F5DC]/80 text-black rounded-full px-6 py-2 text-sm transition-all"
+            onClick={() => {
+              const message = `Hi! I'm interested in ordering the ${data.name}. Price: ₹${data.price}. Please let me know the availability and delivery details.`;
+              const whatsappURL = `https://wa.me/918240908096?text=${encodeURIComponent(message)}`;
+              window.open(whatsappURL, '_blank');
+            }}
+          >
+            Order Now
+          </Button>
         </div>
       </div>
     </div>
