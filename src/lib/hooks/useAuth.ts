@@ -125,11 +125,16 @@ export const useAuth = () => {
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('user_data', JSON.stringify(data.user));
         
-        setAuthState({
+        // Update state immediately and force re-render
+        const newAuthState = {
           user: data.user,
           isAuthenticated: true,
           isLoading: false,
-        });
+        };
+        setAuthState(newAuthState);
+        
+        // Force a small delay to ensure all components update
+        await new Promise(resolve => setTimeout(resolve, 50));
         
         return { success: true };
       } else {

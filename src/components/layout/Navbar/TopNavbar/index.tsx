@@ -74,7 +74,7 @@ const data: NavMenu = [
 ];
 
 const TopNavbar = () => {
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, logout, isLoading } = useAuth();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -228,7 +228,13 @@ const TopNavbar = () => {
             />
           </button>
           <CartBtn />
-          {isAuthenticated ? (
+          {isLoading ? (
+            /* Loading state - show a placeholder */
+            <div className="p-1 flex items-center space-x-1">
+              <div className="w-[22px] h-[22px] bg-gray-200 rounded-full animate-pulse"></div>
+              <div className="hidden sm:block w-12 h-4 bg-gray-200 rounded animate-pulse"></div>
+            </div>
+          ) : isAuthenticated ? (
             <div className="relative" ref={profileDropdownRef}>
               <button 
                 onClick={toggleProfileDropdown}
