@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getProducts, transformAdminProduct } from '../api';
+import { apiService, transformAdminProduct } from '../api';
 import { Product } from '@/types/product.types';
 
 export const useRelatedProducts = (currentProduct?: Product, limit: number = 4) => {
@@ -21,7 +21,7 @@ export const useRelatedProducts = (currentProduct?: Product, limit: number = 4) 
         setError(null);
         
         // Get all products and filter locally
-        const adminProducts = await getProducts();
+        const adminProducts = await apiService.getProducts();
         
         const transformedProducts = adminProducts.map(transformAdminProduct);
         

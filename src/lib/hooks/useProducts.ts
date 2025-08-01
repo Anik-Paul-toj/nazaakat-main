@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getProducts, transformAdminProduct } from '../api';
+import { apiService, transformAdminProduct } from '../api';
 import { Product } from '@/types/product.types';
 
 export const useProducts = (category?: string, searchQuery?: string) => {
@@ -36,7 +36,7 @@ export const useProducts = (category?: string, searchQuery?: string) => {
           }
         }
         
-        const adminProducts = await getProducts(params);
+        const adminProducts = await apiService.getProducts(params);
         const transformedProducts = adminProducts.map(transformAdminProduct);
         setProducts(transformedProducts);
       } catch (error) {
@@ -82,7 +82,7 @@ export const useProducts = (category?: string, searchQuery?: string) => {
     getProductsByTag,
     refreshProducts: () => {
       setLoading(true);
-      getProducts().then(adminProducts => {
+      apiService.getProducts().then(adminProducts => {
         const transformedProducts = adminProducts.map(transformAdminProduct);
         setProducts(transformedProducts);
         setLoading(false);
