@@ -1,6 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
 import BreadcrumbShop from "@/components/shop-page/BreadcrumbShop";
 import {
   Select,
@@ -29,9 +30,35 @@ import { Product } from "@/types/product.types";
 
 export default function ShopPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const category = searchParams.get('category');
   const searchQuery = searchParams.get('search');
+  const pageParam = searchParams.get('page');
+  
   const { products, loading } = useProducts(category || undefined, searchQuery || undefined);
+  
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sortBy, setSortBy] = useState("most-popular");
+  const itemsPerPage = 9; // 3x3 grid
+  
+  // Update current page when URL parameter changes
+  useEffect(() => {
+    const page = pageParam ? parseInt(pageParam, 10) : 1;
+    setCurrentPage(page > 0 ? page : 1);
+  }, [pageParam]);
+
+  // Reset to page 1 when category, search, or sort changes
+  useEffect(() => {
+    setCurrentPage(1);
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
+    const newUrl = `${pathname}?${params.toString()}`;
+    if (searchParams.get('page')) {
+      router.replace(newUrl);
+    }
+  }, [category, searchQuery, sortBy]); // Added sortBy to dependencies
   
   // Filter products based on category
   const getFilteredProducts = (): Product[] => {
@@ -53,9 +80,107 @@ export default function ShopPage() {
   };
 
   const filteredProducts = getFilteredProducts();
+  
+  // Sort products based on selected sort option
+  const getSortedProducts = (products: Product[]) => {
+    const sortedProducts = [...products]; // Create a copy to avoid mutating original array
+    
+    switch (sortBy) {
+      case "low-price":
+        return sortedProducts.sort((a, b) => {
+          const priceA = a.discount?.percentage ? a.price * (1 - a.discount.percentage / 100) : a.price;
+          const priceB = b.discount?.percentage ? b.price * (1 - b.discount.percentage / 100) : b.price;
+          return priceA - priceB;
+        });
+      case "high-price":
+        return sortedProducts.sort((a, b) => {
+          const priceA = a.discount?.percentage ? a.price * (1 - a.discount.percentage / 100) : a.price;
+          const priceB = b.discount?.percentage ? b.price * (1 - b.discount.percentage / 100) : b.price;
+          return priceB - priceA;
+        });
+      case "most-popular":
+      default:
+        return sortedProducts.sort((a, b) => {
+          // Prioritize bestselling products first
+          if (a.bestSelling && !b.bestSelling) {
+            return -1; // a comes first
+          }
+          if (!a.bestSelling && b.bestSelling) {
+            return 1; // b comes first
+          }
+          
+          // If both are bestsellers or both are not, sort by rating first
+          if (a.rating !== b.rating) {
+            return b.rating - a.rating; // Higher rating first
+          }
+          
+          // If ratings are equal, sort by price (lower first for popularity)
+          const priceA = a.discount?.percentage ? a.price * (1 - a.discount.percentage / 100) : a.price;
+          const priceB = b.discount?.percentage ? b.price * (1 - b.discount.percentage / 100) : b.price;
+          return priceA - priceB;
+        });
+    }
+  };
+
+  const sortedProducts = getSortedProducts(filteredProducts);
   const categoryTitle = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Jewelry Collection';
   const searchTitle = searchQuery ? `Search results for "${searchQuery}"` : '';
   const pageTitle = searchQuery ? searchTitle : categoryTitle;
+
+  // Pagination calculations
+  const totalProducts = sortedProducts.length;
+  const totalPages = Math.ceil(totalProducts / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentProducts = sortedProducts.slice(startIndex, endIndex);
+
+  // Update URL with new page
+  const updatePage = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+    
+    const params = new URLSearchParams(searchParams.toString());
+    if (page === 1) {
+      params.delete('page');
+    } else {
+      params.set('page', page.toString());
+    }
+    
+    const newUrl = `${pathname}?${params.toString()}`;
+    router.push(newUrl);
+  };
+
+  // Generate page numbers for pagination
+  const getPageNumbers = () => {
+    const pages = [];
+    const showPages = 5; // Number of page buttons to show
+    
+    if (totalPages <= showPages) {
+      // Show all pages if total is less than or equal to showPages
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Calculate start and end pages
+      let startPage = Math.max(1, currentPage - Math.floor(showPages / 2));
+      let endPage = startPage + showPages - 1;
+      
+      if (endPage > totalPages) {
+        endPage = totalPages;
+        startPage = Math.max(1, endPage - showPages + 1);
+      }
+      
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(i);
+      }
+    }
+    
+    return pages;
+  };
+
+  // Handle sort change
+  const handleSortChange = (value: string) => {
+    setSortBy(value);
+  };
 
   // Show loading state
   if (loading && products.length === 0) {
@@ -90,11 +215,14 @@ export default function ShopPage() {
               </div>
               <div className="flex flex-col sm:items-center sm:flex-row">
                 <span className="text-sm md:text-base text-black/60 mr-3">
-                  Showing {filteredProducts.length} Products
+                  {totalProducts > 0 
+                    ? `Showing ${startIndex + 1}-${Math.min(endIndex, totalProducts)} of ${totalProducts} Products`
+                    : "0 Products"
+                  }
                 </span>
                 <div className="flex items-center">
                   Sort by:{" "}
-                  <Select defaultValue="most-popular">
+                  <Select value={sortBy} onValueChange={handleSortChange}>
                     <SelectTrigger className="font-medium text-sm px-1.5 sm:text-base w-fit text-black bg-transparent shadow-none border-none">
                       <SelectValue />
                     </SelectTrigger>
@@ -124,72 +252,82 @@ export default function ShopPage() {
               </div>
             ) : (
               <div className="w-full grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-                {filteredProducts.map((product) => (
+                {currentProducts.map((product) => (
                   <ProductCard key={product.id} data={product} />
                 ))}
               </div>
             )}
             
-            <hr className="border-t-black/10" />
-            <Pagination className="justify-between">
-              <PaginationPrevious href="#" className="border border-black/10" />
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                    isActive
+            {/* Only show pagination if there are products and multiple pages */}
+            {totalProducts > 0 && totalPages > 1 && (
+              <>
+                <hr className="border-t-black/10" />
+                <Pagination className="justify-between">
+                  <button
+                    onClick={() => updatePage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className={`flex items-center gap-1 px-2.5 h-9 border border-black/10 rounded-lg text-sm font-medium transition-colors
+                      ${currentPage === 1 
+                        ? 'opacity-50 cursor-not-allowed bg-gray-50' 
+                        : 'hover:bg-gray-50 cursor-pointer'
+                      }`}
                   >
-                    1
-                  </PaginationLink>
-                </PaginationItem>
-                <PaginationItem>
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                  >
-                    2
-                  </PaginationLink>
-                </PaginationItem>
-                <PaginationItem className="hidden lg:block">
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                  >
-                    3
-                  </PaginationLink>
-                </PaginationItem>
-                <PaginationItem>
-                  <PaginationEllipsis className="text-black/50 font-medium text-sm" />
-                </PaginationItem>
-                <PaginationItem className="hidden lg:block">
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                  >
-                    8
-                  </PaginationLink>
-                </PaginationItem>
-                <PaginationItem className="hidden sm:block">
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                  >
-                    9
-                  </PaginationLink>
-                </PaginationItem>
-                <PaginationItem>
-                  <PaginationLink
-                    href="#"
-                    className="text-black/50 font-medium text-sm"
-                  >
-                    10
-                  </PaginationLink>
-                </PaginationItem>
-              </PaginationContent>
+                    <svg className="h-4 w-4 hidden xs:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span className="xs:ml-2">Previous</span>
+                  </button>
+                  
+                  <div className="flex flex-row items-center gap-1">
+                    {getPageNumbers().map((pageNum) => (
+                      <button
+                        key={pageNum}
+                        onClick={() => updatePage(pageNum)}
+                        className={`h-9 w-9 flex items-center justify-center text-sm font-medium rounded-lg transition-colors
+                          ${currentPage === pageNum 
+                            ? 'bg-black text-white' 
+                            : 'text-black/50 hover:bg-gray-50 cursor-pointer'
+                          }`}
+                      >
+                        {pageNum}
+                      </button>
+                    ))}
+                    
+                    {/* Show ellipsis and last page if needed */}
+                    {totalPages > 5 && currentPage < totalPages - 2 && (
+                      <>
+                        <span className="flex h-9 w-9 items-center justify-center text-black/50 font-medium text-sm">
+                          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3c.553 0 1 .448 1 1s-.447 1-1 1-1-.448-1-1 .447-1 1-1zm0 7c.553 0 1 .448 1 1s-.447 1-1 1-1-.448-1-1 .447-1 1-1zm0 7c.553 0 1 .448 1 1s-.447 1-1 1-1-.448-1-1 .447-1 1-1z"/>
+                          </svg>
+                        </span>
+                        <button
+                          onClick={() => updatePage(totalPages)}
+                          className="h-9 w-9 flex items-center justify-center text-sm font-medium text-black/50 hover:bg-gray-50 cursor-pointer rounded-lg"
+                        >
+                          {totalPages}
+                        </button>
+                      </>
+                    )}
+                  </div>
 
-              <PaginationNext href="#" className="border border-black/10" />
-            </Pagination>
+                  <button
+                    onClick={() => updatePage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className={`flex items-center gap-1 px-2.5 h-9 border border-black/10 rounded-lg text-sm font-medium transition-colors
+                      ${currentPage === totalPages 
+                        ? 'opacity-50 cursor-not-allowed bg-gray-50' 
+                        : 'hover:bg-gray-50 cursor-pointer'
+                      }`}
+                  >
+                    <span className="xs:mr-2">Next</span>
+                    <svg className="h-4 w-4 hidden xs:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </Pagination>
+              </>
+            )}
           </div>
         </div>
       </div>
