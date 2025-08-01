@@ -384,14 +384,14 @@ const SignupPage = () => {
                 >
                   I agree to the{" "}
                   <Link
-                    href="/terms"
+                    href="/terms-conditions"
                     className="text-theme-sub-heading hover:text-theme-heading font-medium transition-colors duration-200"
                   >
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="/privacy"
+                    href="/privacy-policy"
                     className="text-theme-sub-heading hover:text-theme-heading font-medium transition-colors duration-200"
                   >
                     Privacy Policy
