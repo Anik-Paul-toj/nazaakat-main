@@ -61,7 +61,7 @@ const ForgotPasswordPage = () => {
                       Need help with your account?
                     </p>
                     <p className="text-xs text-blue-600 mt-1">
-                      Please contact support or create a new account if you've forgotten your password.
+                      Please contact support or create a new account if you&apos;ve forgotten your password.
                     </p>
                   </div>
                 </div>

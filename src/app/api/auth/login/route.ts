@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
-        wishlist: user.wishlist?.map((id: any) => id.toString()) || [],
+        wishlist: user.wishlist?.map((id: string) => id.toString()) || [],
         createdAt: user.createdAt,
       },
       token,

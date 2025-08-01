@@ -160,9 +160,9 @@ export async function DELETE(request: NextRequest) {
     const result = await usersCollection.updateOne(
       { _id: new ObjectId(decodedToken.userId) },
       {
-        $pull: { wishlist: new ObjectId(productId) } as any,
+        $pull: { wishlist: new ObjectId(productId) },
         $set: { updatedAt: new Date() },
-      }
+      } as Record<string, unknown>
     );
 
     if (result.matchedCount === 0) {
