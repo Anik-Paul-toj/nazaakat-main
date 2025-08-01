@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { getProducts, transformAdminProduct } from '../api';
 import { Product } from '@/types/product.types';
 
-export const useProducts = (category?: string) => {
+export const useProducts = (category?: string, searchQuery?: string) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -15,10 +15,11 @@ export const useProducts = (category?: string) => {
         setLoading(true);
         setError(null);
         
-        const adminProducts = await getProducts();
-        const transformedProducts = adminProducts.map(transformAdminProduct);
-        
-        // Filter by category if specified
+        // Build parameters object
+        const params: any = {};
+        if (searchQuery) {
+          params.search = searchQuery;
+        }
         if (category) {
           const categoryMap: { [key: string]: string } = {
             'pendant': 'Pendant',
@@ -26,17 +27,15 @@ export const useProducts = (category?: string) => {
             'jhumkas': 'Jhumkas',
             'others': 'Others'
           };
-          
           const tagFilter = categoryMap[category.toLowerCase()];
           if (tagFilter) {
-            const filteredProducts = transformedProducts.filter(product => product.tag === tagFilter);
-            setProducts(filteredProducts);
-          } else {
-            setProducts(transformedProducts);
+            params.tag = tagFilter;
           }
-        } else {
-          setProducts(transformedProducts);
         }
+        
+        const adminProducts = await getProducts(params);
+        const transformedProducts = adminProducts.map(transformAdminProduct);
+        setProducts(transformedProducts);
       } catch (err) {
         console.error('Failed to fetch products:', err);
         setError('Failed to load products from admin portal');
@@ -50,7 +49,7 @@ export const useProducts = (category?: string) => {
     };
 
     fetchProducts();
-  }, [category]);
+  }, [category, searchQuery]);
 
   // Get new arrivals (latest products)
   const getNewArrivals = () => {

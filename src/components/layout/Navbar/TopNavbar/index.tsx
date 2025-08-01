@@ -3,7 +3,8 @@
 import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { NavMenu } from "../navbar.types";
 import { MenuList } from "./MenuList";
 import {
@@ -75,6 +76,25 @@ const data: NavMenu = [
 
 const TopNavbar = () => {
   const { isAuthenticated, user, logout } = useAuth();
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
+
+  const handleSearchInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearch(e);
+    }
+  };
   
   return (
     <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
@@ -114,26 +134,34 @@ const TopNavbar = () => {
             ))}
           </NavigationMenuList>
         </NavigationMenu>
-        <InputGroup className="hidden md:flex bg-theme-primary-light/80 border border-theme-primary-dark rounded-lg shadow-sm mr-3 lg:mr-10">
-          <InputGroup.Text>
-            <Image
-              priority
-              src="/icons/search.svg"
-              height={20}
-              width={20}
-              alt="search"
-              className="min-w-5 min-h-5"
+        <form onSubmit={handleSearch}>
+          <InputGroup className="hidden md:flex bg-theme-primary-light/80 border border-theme-primary-dark rounded-lg shadow-sm mr-3 lg:mr-10">
+            <InputGroup.Text>
+              <Image
+                priority
+                src="/icons/search.svg"
+                height={20}
+                width={20}
+                alt="search"
+                className="min-w-5 min-h-5"
+              />
+            </InputGroup.Text>
+            <InputGroup.Input
+              type="search"
+              name="search"
+              placeholder="Search for products..."
+              className="bg-transparent placeholder:text-black/40"
+              value={searchQuery}
+              onChange={handleSearchInputChange}
+              onKeyPress={handleKeyPress}
             />
-          </InputGroup.Text>
-          <InputGroup.Input
-            type="search"
-            name="search"
-            placeholder="Search for products..."
-            className="bg-transparent placeholder:text-black/40"
-          />
-        </InputGroup>
+          </InputGroup>
+        </form>
         <div className="flex items-center">
-          <Link href="/search" className="block md:hidden mr-[14px] p-1">
+          <button 
+            onClick={() => router.push('/shop')} 
+            className="block md:hidden mr-[14px] p-1"
+          >
             <Image
               priority
               src="/icons/search-black.svg"
@@ -142,7 +170,7 @@ const TopNavbar = () => {
               alt="search"
               className="max-w-[22px] max-h-[22px]"
             />
-          </Link>
+          </button>
           <CartBtn />
           {isAuthenticated ? (
             <div className="relative group">

@@ -31,7 +31,8 @@ import { Product } from "@/types/product.types";
 export default function ShopPage() {
   const searchParams = useSearchParams();
   const category = searchParams.get('category');
-  const { products, loading, error } = useProducts(category || undefined);
+  const searchQuery = searchParams.get('search');
+  const { products, loading, error } = useProducts(category || undefined, searchQuery || undefined);
   
   // Filter products based on category
   const getFilteredProducts = (): Product[] => {
@@ -54,6 +55,8 @@ export default function ShopPage() {
 
   const filteredProducts = getFilteredProducts();
   const categoryTitle = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Jewelry Collection';
+  const searchTitle = searchQuery ? `Search results for "${searchQuery}"` : '';
+  const pageTitle = searchQuery ? searchTitle : categoryTitle;
 
   // Show loading state
   if (loading && products.length === 0) {
@@ -83,7 +86,7 @@ export default function ShopPage() {
           <div className="flex flex-col w-full space-y-5">
             <div className="flex flex-col lg:flex-row lg:justify-between">
               <div className="flex items-center justify-between">
-                <h1 className="font-bold text-2xl md:text-[32px]">{categoryTitle}</h1>
+                <h1 className="font-bold text-2xl md:text-[32px]">{pageTitle}</h1>
                 <MobileFilters />
               </div>
               <div className="flex flex-col sm:items-center sm:flex-row">
@@ -108,8 +111,17 @@ export default function ShopPage() {
             
             {filteredProducts.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-gray-500 text-lg mb-4">No products found in this category</p>
-                <p className="text-gray-400">Try adding products through the admin portal</p>
+                {searchQuery ? (
+                  <>
+                    <p className="text-gray-500 text-lg mb-4">No products found for "{searchQuery}"</p>
+                    <p className="text-gray-400">Try searching with different keywords</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-gray-500 text-lg mb-4">No products found in this category</p>
+                    <p className="text-gray-400">Try adding products through the admin portal</p>
+                  </>
+                )}
               </div>
             ) : (
               <div className="w-full grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
