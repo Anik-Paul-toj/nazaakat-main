@@ -23,8 +23,9 @@ const PhotoSection = ({ data }: { data: Product }) => {
                 width={152}
                 height={167}
                 className="rounded-md w-full h-full object-cover hover:scale-110 transition-all duration-500"
-                alt={data.title}
-                priority
+                alt={`${data.title} - Image ${index + 1}`}
+                priority={index === 0}
+                unoptimized={photo.startsWith('http')}
               />
             </button>
           ))}
@@ -39,7 +40,7 @@ const PhotoSection = ({ data }: { data: Product }) => {
           className="rounded-md w-full h-full object-cover hover:scale-110 transition-all duration-500"
           alt={data.title}
           priority
-          unoptimized
+          unoptimized={selected.startsWith('http')}
         />
       </div>
     </div>

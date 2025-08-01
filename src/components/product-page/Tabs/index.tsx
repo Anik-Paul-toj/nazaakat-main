@@ -4,8 +4,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 import ProductDetailsContent from "./ProductDetailsContent";
-import ReviewsContent from "./ReviewsContent";
 import FaqContent from "./FaqContent";
+import { Product } from "@/types/product.types";
+
+interface TabsProps {
+  product: Product;
+}
 
 type TabBtn = {
   id: number;
@@ -18,16 +22,12 @@ const tabBtnData: TabBtn[] = [
     label: "Product Details",
   },
   {
-    id: 2,
-    label: "Rating & Reviews",
-  },
-  {
     id: 3,
     label: "FAQs",
   },
 ];
 
-const Tabs = () => {
+const Tabs = ({ product }: TabsProps) => {
   const [active, setActive] = useState<number>(1);
 
   return (
@@ -51,8 +51,7 @@ const Tabs = () => {
         ))}
       </div>
       <div className="mb-12 sm:mb-16">
-        {active === 1 && <ProductDetailsContent />}
-        {active === 2 && <ReviewsContent />}
+        {active === 1 && <ProductDetailsContent product={product} />}
         {active === 3 && <FaqContent />}
       </div>
     </div>
