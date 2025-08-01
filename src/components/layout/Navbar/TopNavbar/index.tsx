@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { NavMenu } from "../navbar.types";
 import { MenuList } from "./MenuList";
@@ -78,6 +78,8 @@ const TopNavbar = () => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,6 +104,14 @@ const TopNavbar = () => {
     setMobileSearchOpen(!mobileSearchOpen);
   };
 
+  const toggleProfileDropdown = () => {
+    setProfileDropdownOpen(!profileDropdownOpen);
+  };
+
+  const closeProfileDropdown = () => {
+    setProfileDropdownOpen(false);
+  };
+
   // Handle body scroll when mobile search is open
   useEffect(() => {
     if (mobileSearchOpen) {
@@ -115,6 +125,25 @@ const TopNavbar = () => {
       document.body.style.overflow = 'unset';
     };
   }, [mobileSearchOpen]);
+
+  // Handle click outside profile dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(event.target as Node)) {
+        setProfileDropdownOpen(false);
+      }
+    };
+
+    if (profileDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside as EventListener);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside as EventListener);
+    };
+  }, [profileDropdownOpen]);
   
   return (
     <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
@@ -200,8 +229,11 @@ const TopNavbar = () => {
           </button>
           <CartBtn />
           {isAuthenticated ? (
-            <div className="relative group">
-              <button className="p-1 flex items-center space-x-1">
+            <div className="relative" ref={profileDropdownRef}>
+              <button 
+                onClick={toggleProfileDropdown}
+                className="p-1 flex items-center space-x-1 hover:opacity-80 transition-opacity"
+              >
                 <Image
                   priority
                   src="/icons/user.svg"
@@ -214,7 +246,11 @@ const TopNavbar = () => {
                   {user?.firstName || "User"}
                 </span>
               </button>
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-theme-primary-dark/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div className={`absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-theme-primary-dark/20 transition-all duration-200 z-50 ${
+                profileDropdownOpen 
+                  ? 'opacity-100 visible transform scale-100' 
+                  : 'opacity-0 invisible transform scale-95'
+              }`}>
                 <div className="p-3 border-b border-theme-primary-dark/10">
                   <p className="text-sm font-medium text-theme-heading">
                     {user?.firstName} {user?.lastName}
@@ -224,24 +260,23 @@ const TopNavbar = () => {
                 <div className="p-2">
                   <Link
                     href="/profile"
+                    onClick={closeProfileDropdown}
                     className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
                   >
                     Profile
                   </Link>
                   <Link
                     href="/cart"
+                    onClick={closeProfileDropdown}
                     className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
                   >
                     My Wishlist
                   </Link>
-                  <Link
-                    href="/orders"
-                    className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
-                  >
-                    Orders
-                  </Link>
                   <button
-                    onClick={logout}
+                    onClick={() => {
+                      logout();
+                      closeProfileDropdown();
+                    }}
                     className="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-md transition-colors"
                   >
                     Sign Out
