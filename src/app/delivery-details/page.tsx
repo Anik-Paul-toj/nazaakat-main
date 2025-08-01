@@ -80,7 +80,7 @@ export default function DeliveryDetails() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-2 text-theme-heading">Order Confirmation</h3>
-                  <p className="text-theme-sub-heading">You'll receive an email confirmation with your order details and estimated delivery date.</p>
+                  <p className="text-theme-sub-heading">You&apos;ll receive an email confirmation with your order details and estimated delivery date.</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -109,7 +109,7 @@ export default function DeliveryDetails() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-2 text-theme-heading">In Transit</h3>
-                  <p className="text-theme-sub-heading">Track your package's journey with detailed updates and estimated delivery times.</p>
+                  <p className="text-theme-sub-heading">Track your package&apos;s journey with detailed updates and estimated delivery times.</p>
                 </div>
               </div>
               <div className="flex items-start">

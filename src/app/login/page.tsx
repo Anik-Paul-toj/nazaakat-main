@@ -39,7 +39,7 @@ const LoginPage = () => {
       } else {
         setError(result.error || "Login failed");
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred");
     } finally {
       setIsLoading(false);
@@ -367,7 +367,7 @@ const LoginPage = () => {
                 className="text-center mt-6"
               >
                 <p className={cn(satoshi.className, "text-theme-heading/70 text-sm")}>
-                  Don't have an account?{" "}
+                  Don&apos;t have an account?{" "}
                   <Link
                     href="/signup"
                     className="text-theme-sub-heading hover:text-theme-heading font-medium transition-colors duration-200"

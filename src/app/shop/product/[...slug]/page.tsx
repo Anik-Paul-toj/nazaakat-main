@@ -61,7 +61,7 @@ export default function ProductPage({
                 adminId: result.data._id,
                 title: result.data.name,
                 srcUrl: result.data.photos?.[0]?.secure_url || result.data.photos?.[0]?.url || result.data.imageUrl || '/images/Demo.jpg',
-                gallery: result.data.photos?.map((photo: any) => photo.secure_url || photo.url) || [result.data.imageUrl] || ['/images/Demo.jpg'],
+                gallery: result.data.photos?.map((photo: { secure_url?: string; url?: string }) => photo.secure_url || photo.url) || [result.data.imageUrl] || ['/images/Demo.jpg'],
                 price: result.data.mrp,
                 discount: {
                   amount: result.data.mrp - result.data.discountedPrice,
@@ -69,7 +69,7 @@ export default function ProductPage({
                 },
                 rating: result.data.rating || 4.5,
                 color: result.data.color,
-                tag: result.data.tag as any,
+                tag: result.data.tag as 'Pendant' | 'Bracelets' | 'Jhumkas' | 'Others',
                 bestSelling: result.data.bestSelling,
                 description: result.data.description,
               };

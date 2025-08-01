@@ -113,8 +113,8 @@ class ApiService {
   }
 
   // Get product statistics
-  async getProductStats(): Promise<any> {
-    const response = await this.request<any>('/products/stats');
+  async getProductStats(): Promise<{ totalProducts: number; totalRevenue: number; [key: string]: unknown }> {
+    const response = await this.request<{ totalProducts: number; totalRevenue: number; [key: string]: unknown }>('/products/stats');
     return response.data;
   }
 

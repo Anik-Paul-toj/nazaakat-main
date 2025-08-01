@@ -188,7 +188,7 @@ export default function PrivacyPolicy() {
 
             <AccordionItem value="children" className="border-b border-gray-100">
               <AccordionTrigger className="px-8 py-6 text-left hover:no-underline">
-                <h2 className="text-xl font-semibold text-theme-heading">7. Children's Privacy</h2>
+                <h2 className="text-xl font-semibold text-theme-heading">7. Children&apos;s Privacy</h2>
               </AccordionTrigger>
               <AccordionContent className="px-8 pb-6">
                 <p className="text-theme-sub-heading">
@@ -214,7 +214,7 @@ export default function PrivacyPolicy() {
               </AccordionTrigger>
               <AccordionContent className="px-8 pb-6">
                 <p className="text-theme-sub-heading">
-                  We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and updating the "Last Updated" date. Your continued use of our services after such changes constitutes acceptance of the updated policy.
+                  We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on our website and updating the &quot;Last Updated&quot; date. Your continued use of our services after such changes constitutes acceptance of the updated policy.
                 </p>
               </AccordionContent>
             </AccordionItem>
