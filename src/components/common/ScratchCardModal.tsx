@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ScratchCard from 'react-scratchcard-v4';
 import {
   Dialog,
   DialogContent,
@@ -20,13 +21,11 @@ interface ScratchCardModalProps {
 const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) => {
   const [isScratched, setIsScratched] = useState(false);
   const [hasWon, setHasWon] = useState(false);
-  const [isScratching, setIsScratching] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [showCopiedMessage, setShowCopiedMessage] = useState(false);
   const [hasAlreadyScratched, setHasAlreadyScratched] = useState(false);
   const [previousResult, setPreviousResult] = useState<{ won: boolean; code: string } | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [scratchPercentage, setScratchPercentage] = useState(0);
+  const scratchRef = useRef<any>(null);
 
   // Initialize the scratch card when modal opens
   useEffect(() => {
@@ -42,10 +41,8 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
         setHasWon(result.won);
         setCouponCode(result.code);
         setIsScratched(true);
-      } else if (canvasRef.current) {
-        // First time user - initialize scratch card
-        initializeScratchCard();
-        // Determine if user wins (30% chance)
+      } else {
+        // First time user - determine if user wins (30% chance)
         const wins = Math.random() < 0.3;
         setHasWon(wins);
         if (wins) {
@@ -55,17 +52,36 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
     }
   }, [isOpen]);
 
-  const initializeScratchCard = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  // Handle when scratch card is completed
+  const handleScratchComplete = () => {
+    setIsScratched(true);
+    
+    // Save result to localStorage so user can't scratch again
+    const result = {
+      won: hasWon,
+      code: hasWon ? couponCode : "",
+      scratchedAt: new Date().toISOString()
+    };
+    localStorage.setItem('scratch_card_result', JSON.stringify(result));
+    
+    // Add confetti effect if user won
+    if (hasWon) {
+      createConfettiEffect();
+    }
+  };
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Set canvas size
-    canvas.width = 300;
+  // Create a canvas-based scratch surface image
+  const createScratchSurfaceImage = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 320;
     canvas.height = 200;
-
+    const ctx = canvas.getContext('2d');
+    
+    if (!ctx) return '';
+    
+    // Clear canvas first
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
     // Create gradient scratch surface
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     gradient.addColorStop(0, "#D4AF37");
@@ -88,125 +104,33 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
 
     // Add "Scratch Here" text with better styling
     ctx.fillStyle = "#8B4513";
-    ctx.font = "bold 28px Arial";
+    ctx.font = "bold 28px Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.shadowColor = "rgba(0,0,0,0.3)";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(0,0,0,0.5)";
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
-    ctx.fillText("🎯 Scratch Here! 🎯", canvas.width / 2, canvas.height / 2 - 10);
+    ctx.shadowBlur = 3;
+    ctx.fillText("Scratch Here!", canvas.width / 2, canvas.height / 2 - 15);
     
-    ctx.font = "18px Arial";
-    ctx.fillText("Win up to 5% OFF!", canvas.width / 2, canvas.height / 2 + 25);
+    // Reset shadow for second text
+    ctx.shadowColor = "rgba(0,0,0,0.3)";
+    ctx.shadowOffsetX = 1;
+    ctx.shadowOffsetY = 1;
+    ctx.shadowBlur = 2;
+    ctx.font = "bold 18px Arial, sans-serif";
+    ctx.fillText("Win up to 5% OFF!", canvas.width / 2, canvas.height / 2 + 20);
     
-    // Reset shadow
-    ctx.shadowColor = "transparent";
-  };
-
-  const handleScratch = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas || isScratched || hasAlreadyScratched) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    setIsScratching(true);
-
-    const rect = canvas.getBoundingClientRect();
-    let clientX: number, clientY: number;
-
-    if ('touches' in e) {
-      clientX = e.touches[0].clientX;
-      clientY = e.touches[0].clientY;
-    } else {
-      clientX = e.clientX;
-      clientY = e.clientY;
-    }
-
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-
-    // Scratch effect with better visual feedback
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(x, y, 25, 0, 2 * Math.PI);
-    ctx.fill();
-    
-    // Add sparkle effect for scratching
-    if (Math.random() < 0.3) {
-      const sparkleCanvas = document.createElement('div');
-      sparkleCanvas.innerHTML = '✨';
-      sparkleCanvas.style.position = 'absolute';
-      sparkleCanvas.style.left = `${rect.left + x}px`;
-      sparkleCanvas.style.top = `${rect.top + y}px`;
-      sparkleCanvas.style.pointerEvents = 'none';
-      sparkleCanvas.style.fontSize = '20px';
-      sparkleCanvas.style.zIndex = '1000';
-      document.body.appendChild(sparkleCanvas);
-      
-      setTimeout(() => {
-        document.body.removeChild(sparkleCanvas);
-      }, 1000);
-    }
-
-    // Check scratch percentage
-    checkScratchPercentage();
-  };
-
-  const handleScratchMove = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-    if (!isScratching) return;
-    handleScratch(e);
-  };
-
-  const handleScratchEnd = () => {
-    setIsScratching(false);
-  };
-
-  const checkScratchPercentage = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const pixels = imageData.data;
-    let transparentPixels = 0;
-
-    for (let i = 3; i < pixels.length; i += 4) {
-      if (pixels[i] === 0) {
-        transparentPixels++;
-      }
-    }
-
-    const percentage = (transparentPixels / (canvas.width * canvas.height)) * 100;
-    setScratchPercentage(percentage);
-
-    if (percentage > 40) {
-      setIsScratched(true);
-      
-      // Save result to localStorage so user can't scratch again
-      const result = {
-        won: hasWon,
-        code: hasWon ? couponCode : "",
-        scratchedAt: new Date().toISOString()
-      };
-      localStorage.setItem('scratch_card_result', JSON.stringify(result));
-      
-      // Add confetti effect if user won
-      if (hasWon) {
-        createConfettiEffect();
-      }
-    }
+    return canvas.toDataURL();
   };
 
   const createConfettiEffect = () => {
-    const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FCEA2B'];
     const confettiCount = 50;
     
     for (let i = 0; i < confettiCount; i++) {
       setTimeout(() => {
         const confetti = document.createElement('div');
-        confetti.innerHTML = ['🎉', '🎊', '✨', '🎈', '🎁'][Math.floor(Math.random() * 5)];
+        confetti.innerHTML = ['🎉', '🎊', '✨'][Math.floor(Math.random() * 3)];
         confetti.style.position = 'fixed';
         confetti.style.left = `${Math.random() * window.innerWidth}px`;
         confetti.style.top = '-50px';
@@ -250,8 +174,6 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
     if (!hasAlreadyScratched) {
       setIsScratched(false);
       setHasWon(false);
-      setIsScratching(false);
-      setScratchPercentage(0);
       setCouponCode("");
     }
     setShowCopiedMessage(false);
@@ -289,7 +211,6 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
                 <div className="text-center">
                   {hasWon ? (
                     <div className="space-y-2">
-                      <div className="text-4xl">🎉</div>
                       <h3 className={cn(integralCF.className, "text-xl font-bold text-green-700")}>
                         You Won!
                       </h3>
@@ -304,7 +225,6 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <div className="text-4xl">😔</div>
                       <h3 className={cn(integralCF.className, "text-lg font-bold text-gray-600")}>
                         Better luck next time!
                       </h3>
@@ -318,63 +238,80 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
             ) : (
               // Show scratch card for new users
               <div className="relative bg-white p-4 rounded-lg shadow-lg">
-                <canvas
-                  ref={canvasRef}
-                  onMouseDown={handleScratch}
-                  onMouseMove={handleScratchMove}
-                  onMouseUp={handleScratchEnd}
-                  onMouseLeave={handleScratchEnd}
-                  onTouchStart={handleScratch}
-                  onTouchMove={handleScratchMove}
-                  onTouchEnd={handleScratchEnd}
-                  className="cursor-pointer touch-none rounded-lg"
-                  style={{
+                <ScratchCard
+                  width={320}
+                  height={200}
+                  image={createScratchSurfaceImage()}
+                  finishPercent={70}
+                  onComplete={handleScratchComplete}
+                >
+                  <div style={{
+                    width: '100%',
+                    height: '100%',
                     background: hasWon 
                       ? 'linear-gradient(135deg, #FFD700, #FFA500)' 
                       : 'linear-gradient(135deg, #E5E5E5, #CCCCCC)',
-                  }}
-                />
-                
-                {/* Prize reveal content */}
-                <div className="absolute inset-4 flex flex-col items-center justify-center pointer-events-none">
-                  <AnimatePresence>
-                    {isScratched && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.5 }}
-                        className="text-center"
-                      >
-                        {hasWon ? (
-                          <div className="space-y-2">
-                            <div className="text-4xl">🎉</div>
-                            <h3 className={cn(integralCF.className, "text-xl font-bold text-green-700")}>
-                              Congratulations!
-                            </h3>
-                            <p className={cn(satoshi.className, "text-green-600 font-semibold")}>
-                              You won 5% OFF!
-                            </p>
-                            <div className="bg-green-100 p-2 rounded-md border-2 border-green-300">
-                              <p className={cn(satoshi.className, "text-xs text-green-700 font-bold")}>
-                                Use code: {couponCode}
-                              </p>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="space-y-2">
-                            <div className="text-4xl">😔</div>
-                            <h3 className={cn(integralCF.className, "text-lg font-bold text-gray-600")}>
-                              Better luck next time!
-                            </h3>
-                            <p className={cn(satoshi.className, "text-gray-500")}>
-                              Keep shopping for more chances to win!
-                            </p>
-                          </div>
-                        )}
-                      </motion.div>
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    borderRadius: '8px'
+                  }}>
+                    {hasWon ? (
+                      <div style={{ textAlign: 'center' }}>
+                        <h3 style={{ 
+                          fontSize: '20px', 
+                          fontWeight: 'bold', 
+                          color: '#15803d',
+                          margin: '0 0 8px 0'
+                        }}>
+                          Congratulations!
+                        </h3>
+                        <p style={{ 
+                          fontSize: '16px', 
+                          fontWeight: '600', 
+                          color: '#16a34a',
+                          margin: '0 0 12px 0'
+                        }}>
+                          You won 5% OFF!
+                        </p>
+                        <div style={{
+                          backgroundColor: '#dcfce7',
+                          padding: '8px',
+                          borderRadius: '6px',
+                          border: '2px solid #16a34a'
+                        }}>
+                          <p style={{ 
+                            fontSize: '12px', 
+                            fontWeight: 'bold', 
+                            color: '#15803d',
+                            margin: 0
+                          }}>
+                            Use code: {couponCode}
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ textAlign: 'center' }}>
+                        <h3 style={{ 
+                          fontSize: '18px', 
+                          fontWeight: 'bold', 
+                          color: '#6b7280',
+                          margin: '0 0 8px 0'
+                        }}>
+                          Better luck next time!
+                        </h3>
+                        <p style={{ 
+                          fontSize: '14px', 
+                          color: '#6b7280',
+                          margin: 0
+                        }}>
+                          Keep shopping for more chances to win!
+                        </p>
+                      </div>
                     )}
-                  </AnimatePresence>
-                </div>
+                  </div>
+                </ScratchCard>
               </div>
             )}
           </div>
@@ -394,11 +331,11 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
                 >
                   {showCopiedMessage ? (
                     <>
-                      ✅ Copied to Clipboard!
+                      Copied to Clipboard!
                     </>
                   ) : (
                     <>
-                      📋 Copy Coupon Code
+                      Copy Coupon Code
                     </>
                   )}
                 </Button>
@@ -420,7 +357,7 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
           {!isScratched && !hasAlreadyScratched && (
             <div className="text-center">
               <p className={cn(satoshi.className, "text-xs text-theme-heading opacity-70")}>
-                💡 Tip: Use your finger or mouse to scratch the surface above
+                Tip: Use your finger or mouse to scratch the surface above
               </p>
             </div>
           )}
@@ -428,7 +365,7 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
           {hasAlreadyScratched && (
             <div className="text-center">
               <p className={cn(satoshi.className, "text-xs text-theme-heading opacity-70")}>
-                ⚠️ You can only scratch once per browser. Clear your browser data to try again.
+                You can only scratch once per browser. Clear your browser data to try again.
               </p>
             </div>
           )}
