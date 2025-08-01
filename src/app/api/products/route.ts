@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
 
 export async function GET(request: NextRequest) {
   try {
@@ -9,9 +10,13 @@ export async function GET(request: NextRequest) {
     // Extract query parameters
     const search = searchParams.get('search');
     const tag = searchParams.get('tag');
+    const color = searchParams.get('color');
     const bestSelling = searchParams.get('bestSelling');
     const sort = searchParams.get('sort');
     const limit = searchParams.get('limit');
+    const exclude = searchParams.get('exclude');
+    const minPrice = searchParams.get('minPrice');
+    const maxPrice = searchParams.get('maxPrice');
 
     // Build MongoDB query
     const query: Record<string, unknown> = {};
@@ -28,8 +33,29 @@ export async function GET(request: NextRequest) {
       query.tag = tag;
     }
     
+    if (color) {
+      query.color = { $regex: color, $options: 'i' };
+    }
+    
     if (bestSelling === 'true') {
       query.bestSelling = true;
+    }
+
+    // Exclude specific product (for related products)
+    if (exclude) {
+      try {
+        query._id = { $ne: new ObjectId(exclude) };
+      } catch (error) {
+        console.error('Invalid exclude ID:', exclude);
+      }
+    }
+
+    // Price range filtering
+    if (minPrice || maxPrice) {
+      const priceQuery: { $gte?: number; $lte?: number } = {};
+      if (minPrice) priceQuery.$gte = parseInt(minPrice);
+      if (maxPrice) priceQuery.$lte = parseInt(maxPrice);
+      query.mrp = priceQuery;
     }
 
     // Build sort options

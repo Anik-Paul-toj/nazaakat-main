@@ -13,6 +13,8 @@ import { Product } from "@/types/product.types";
 import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
+import { useRelatedProducts } from "@/lib/hooks/useRelatedProducts";
+import RelatedProductsSkeleton from "@/components/product-page/RelatedProductsSkeleton";
 
 const staticData: Product[] = [
   ...fallbackNewArrivalsData,
@@ -28,6 +30,12 @@ export default function ProductPage({
   const [productData, setProductData] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const productId = params.slug[0];
+
+  // Fetch related products from database
+  const { relatedProducts, loading: relatedLoading } = useRelatedProducts(productData || undefined, 4);
+
+  // Use database recommendations if available, otherwise fallback to static data
+  const displayRelatedProducts = relatedProducts.length > 0 ? relatedProducts : relatedProductData;
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -122,7 +130,14 @@ export default function ProductPage({
         <Tabs product={productData} />
       </div>
       <div className="mb-[50px] sm:mb-20">
-        <ProductListSec title="You might also like" data={relatedProductData} />
+        {relatedLoading && displayRelatedProducts.length === 0 ? (
+          <RelatedProductsSkeleton />
+        ) : (
+          <ProductListSec 
+            title="You might also like" 
+            data={displayRelatedProducts}
+          />
+        )}
       </div>
     </main>
   );
