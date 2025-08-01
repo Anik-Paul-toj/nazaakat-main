@@ -50,7 +50,7 @@ export default function Payments() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">Payment Confirmation</h3>
               <p className="text-theme-sub-heading leading-relaxed">
-                Once payment is received, Nazaakat will confirm and begin processing your order. You'll receive updates via the same platform.
+                Once payment is received, Nazaakat will confirm and begin processing your order. You&apos;ll receive updates via the same platform.
               </p>
             </div>
           </div>

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
-import { ObjectId } from 'mongodb';
 
 export async function GET(request: NextRequest) {
   try {
@@ -15,7 +14,7 @@ export async function GET(request: NextRequest) {
     const limit = searchParams.get('limit');
 
     // Build MongoDB query
-    const query: any = {};
+    const query: Record<string, unknown> = {};
     
     if (search) {
       query.$or = [
@@ -34,7 +33,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Build sort options
-    let sortOptions: any = { createdAt: -1 }; // Default sort by newest
+    let sortOptions: Record<string, 1 | -1> = { createdAt: -1 }; // Default sort by newest
     if (sort) {
       switch (sort) {
         case 'price-asc':

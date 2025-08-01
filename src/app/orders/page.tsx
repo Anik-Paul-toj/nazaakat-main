@@ -47,7 +47,7 @@ export default function Orders() {
               </div>
               <h3 className="text-xl font-semibold mb-4 text-theme-heading">For New Orders</h3>
               <p className="text-theme-sub-heading mb-6 leading-relaxed">
-                Contact Nazaakat via WhatsApp or Instagram to place your order. We'll provide you with order confirmation and updates.
+                Contact Nazaakat via WhatsApp or Instagram to place your order. We&apos;ll provide you with order confirmation and updates.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href="https://wa.me/918240908096" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition-colors flex items-center justify-center text-sm">

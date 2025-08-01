@@ -2,7 +2,7 @@
 
 import { integralCF } from "@/styles/fonts";
 import { cn } from "@/lib/utils";
-import { FaWhatsapp, FaEnvelope, FaPhone, FaClock, FaInstagram, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { FaWhatsapp, FaEnvelope, FaClock, FaInstagram, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { useState } from "react";
 
 export default function CustomerSupport() {
@@ -12,7 +12,7 @@ export default function CustomerSupport() {
     {
       id: 1,
       question: "How do I place an order?",
-              answer: "Contact Nazaakat directly via WhatsApp or Instagram DM to place your order. Share the product details and your preferences, and we'll guide you through the process."
+              answer: "Contact Nazaakat directly via WhatsApp or Instagram DM to place your order. Share the product details and your preferences, and we&apos;ll guide you through the process."
     },
     {
       id: 2,
@@ -22,7 +22,7 @@ export default function CustomerSupport() {
     {
       id: 3,
       question: "How do I track my order?",
-              answer: "Nazaakat will provide you with tracking updates via WhatsApp or Instagram. You'll receive regular updates about your order status and delivery."
+              answer: "Nazaakat will provide you with tracking updates via WhatsApp or Instagram. You&apos;ll receive regular updates about your order status and delivery."
     },
     {
       id: 4,
@@ -68,7 +68,7 @@ export default function CustomerSupport() {
             Customer Support
           </h1>
           <p className="text-theme-sub-heading text-lg max-w-2xl mx-auto">
-            We're here to help you with any questions about our beautiful handcrafted resin jewellery.
+            We&apos;re here to help you with any questions about our beautiful handcrafted resin jewellery.
           </p>
         </div>
 
