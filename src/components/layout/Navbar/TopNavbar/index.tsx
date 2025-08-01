@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { NavMenu } from "../navbar.types";
 import { MenuList } from "./MenuList";
@@ -77,11 +77,14 @@ const TopNavbar = () => {
   const { isAuthenticated, user, logout } = useAuth();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
+      setMobileSearchOpen(false); // Close mobile search after search
+      setSearchQuery(""); // Clear search query
     }
   };
 
@@ -94,6 +97,24 @@ const TopNavbar = () => {
       handleSearch(e);
     }
   };
+
+  const toggleMobileSearch = () => {
+    setMobileSearchOpen(!mobileSearchOpen);
+  };
+
+  // Handle body scroll when mobile search is open
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    // Cleanup function to restore scroll when component unmounts
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [mobileSearchOpen]);
   
   return (
     <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
@@ -165,7 +186,7 @@ const TopNavbar = () => {
         {/* Right side - Icons */}
         <div className="flex items-center flex-shrink-0 ml-auto">
           <button 
-            onClick={() => router.push('/shop')} 
+            onClick={toggleMobileSearch}
             className="block md:hidden mr-[14px] p-1"
           >
             <Image
@@ -236,6 +257,86 @@ const TopNavbar = () => {
           )}
         </div>
       </div>
+
+      {/* Mobile Search Overlay */}
+      {mobileSearchOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 md:hidden">
+          <div className="bg-white">
+            <div className="flex items-center p-4 border-b">
+              <button
+                onClick={toggleMobileSearch}
+                className="mr-3 p-1"
+              >
+                <Image
+                  priority
+                  src="/icons/arrowLeft.svg"
+                  height={20}
+                  width={20}
+                  alt="back"
+                  className="max-w-[20px] max-h-[20px]"
+                />
+              </button>
+              <form onSubmit={handleSearch} className="flex-1">
+                <div className="flex items-center bg-gray-50 rounded-lg px-3 py-2">
+                  <Image
+                    priority
+                    src="/icons/search.svg"
+                    height={20}
+                    width={20}
+                    alt="search"
+                    className="mr-3"
+                  />
+                  <input
+                    type="search"
+                    placeholder="Search for products..."
+                    className="flex-1 bg-transparent text-gray-900 placeholder-gray-500 outline-none"
+                    value={searchQuery}
+                    onChange={handleSearchInputChange}
+                    onKeyPress={handleKeyPress}
+                    autoFocus
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="ml-2 p-1"
+                    >
+                      <Image
+                        priority
+                        src="/icons/times.svg"
+                        height={16}
+                        width={16}
+                        alt="clear"
+                        className="max-w-[16px] max-h-[16px]"
+                      />
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+            
+            {/* Search suggestions or recent searches could go here */}
+            {searchQuery && (
+              <div className="p-4">
+                <button
+                  onClick={handleSearch}
+                  className="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center"
+                >
+                  <Image
+                    priority
+                    src="/icons/search.svg"
+                    height={16}
+                    width={16}
+                    alt="search"
+                    className="mr-3"
+                  />
+                  <span className="text-gray-700">Search for "{searchQuery}"</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
