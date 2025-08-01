@@ -2,7 +2,7 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 
   (process.env.NODE_ENV === 'production' 
     ? 'https://mynazaakat.vercel.app/api'  // Update this with your actual admin portal URL
-    : 'http://localhost:3001/api');
+    : 'http://localhost:3000/api');
 
 export interface AdminProduct {
   _id: string;
@@ -112,43 +112,9 @@ class ApiService {
     return response.data;
   }
 
-  // Get related products based on current product
-  async getRelatedProducts(productId: string, params?: {
-    tag?: string;
-    color?: string;
-    priceRange?: { min: number; max: number };
-    limit?: number;
-  }): Promise<AdminProduct[]> {
-    try {
-      // Try the dedicated related products endpoint first
-      const response = await this.request<AdminProduct[]>(`/products/${productId}/related?limit=${params?.limit || 4}`);
-      return response.data;
-    } catch (error) {
-      console.log('Related products endpoint not available, using fallback');
-      
-      // Fallback to general products endpoint with filtering
-      const queryParams = new URLSearchParams();
-      
-      if (params?.tag) queryParams.append('tag', params.tag);
-      if (params?.color) queryParams.append('color', params.color);
-      if (params?.priceRange) {
-        queryParams.append('minPrice', params.priceRange.min.toString());
-        queryParams.append('maxPrice', params.priceRange.max.toString());
-      }
-      if (params?.limit) queryParams.append('limit', params.limit.toString());
-      
-      // Exclude current product
-      queryParams.append('exclude', productId);
-
-      const endpoint = `/products${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
-      const response = await this.request<AdminProduct[]>(endpoint);
-      return response.data;
-    }
-  }
-
   // Get product statistics
-  async getProductStats(): Promise<{ totalProducts: number; totalRevenue: number; [key: string]: unknown }> {
-    const response = await this.request<{ totalProducts: number; totalRevenue: number; [key: string]: unknown }>('/products/stats');
+  async getProductStats(): Promise<any> {
+    const response = await this.request<any>('/products/stats');
     return response.data;
   }
 
@@ -163,9 +129,15 @@ class ApiService {
 export const apiService = new ApiService();
 
 // Export utility functions
-export const getProducts = () => apiService.getProducts();
+export const getProducts = (params?: {
+  search?: string;
+  tag?: string;
+  bestSelling?: boolean;
+  sort?: string;
+  limit?: number;
+}) => {
+  return apiService.getProducts(params);
+};
 export const getProduct = (id: string) => apiService.getProduct(id);
-export const getRelatedProducts = (productId: string, params?: Parameters<typeof apiService.getRelatedProducts>[1]) => 
-  apiService.getRelatedProducts(productId, params);
 export const getProductStats = () => apiService.getProductStats();
 export const healthCheck = () => apiService.healthCheck(); 
