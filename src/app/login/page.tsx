@@ -248,24 +248,6 @@ const LoginPage = () => {
                 </motion.div>
               )}
 
-              {/* Forgot Password Link */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 1.0 }}
-                className="text-right"
-              >
-                <Link
-                  href="/forgot-password"
-                  className={cn(
-                    satoshi.className,
-                    "text-sm text-theme-sub-heading hover:text-theme-heading transition-colors duration-200"
-                  )}
-                >
-                  Forgot your password?
-                </Link>
-              </motion.div>
-
               {/* Login Button */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

@@ -7,12 +7,20 @@ interface User {
   email: string;
   firstName?: string;
   lastName?: string;
+  wishlist?: string[];
 }
 
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+}
+
+interface SignupData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
 }
 
 export const useAuth = () => {
@@ -22,8 +30,8 @@ export const useAuth = () => {
     isLoading: true,
   });
 
+  // Check for existing token on mount
   useEffect(() => {
-    // Check for existing auth token in localStorage
     const token = localStorage.getItem('auth_token');
     const userData = localStorage.getItem('user_data');
     
@@ -36,7 +44,7 @@ export const useAuth = () => {
           isLoading: false,
         });
       } catch (error) {
-        // Clear invalid data
+        console.error('Invalid stored user data:', error);
         localStorage.removeItem('auth_token');
         localStorage.removeItem('user_data');
         setAuthState({
@@ -58,68 +66,73 @@ export const useAuth = () => {
     setAuthState(prev => ({ ...prev, isLoading: true }));
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Mock user data
-      const user: User = {
-        id: '1',
-        email,
-        firstName: 'User',
-        lastName: 'Demo',
-      };
-      
-      // Store in localStorage
-      localStorage.setItem('auth_token', 'mock_token_123');
-      localStorage.setItem('user_data', JSON.stringify(user));
-      
-      setAuthState({
-        user,
-        isAuthenticated: true,
-        isLoading: false,
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
       });
-      
-      return { success: true };
+
+      const data = await response.json();
+
+      if (data.success && data.user && data.token) {
+        // Store token and user data
+        localStorage.setItem('auth_token', data.token);
+        localStorage.setItem('user_data', JSON.stringify(data.user));
+        
+        setAuthState({
+          user: data.user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+        
+        return { success: true };
+      } else {
+        setAuthState(prev => ({ ...prev, isLoading: false }));
+        return { success: false, error: data.error || 'Login failed' };
+      }
     } catch (error) {
+      console.error('Login error:', error);
       setAuthState(prev => ({ ...prev, isLoading: false }));
-      return { success: false, error: 'Login failed' };
+      return { success: false, error: 'Network error. Please try again.' };
     }
   };
 
-  const signup = async (userData: {
-    firstName: string;
-    lastName: string;
-    email: string;
-    password: string;
-  }) => {
+  const signup = async (userData: SignupData) => {
     setAuthState(prev => ({ ...prev, isLoading: true }));
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Mock user data
-      const user: User = {
-        id: '1',
-        email: userData.email,
-        firstName: userData.firstName,
-        lastName: userData.lastName,
-      };
-      
-      // Store in localStorage
-      localStorage.setItem('auth_token', 'mock_token_123');
-      localStorage.setItem('user_data', JSON.stringify(user));
-      
-      setAuthState({
-        user,
-        isAuthenticated: true,
-        isLoading: false,
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData),
       });
-      
-      return { success: true };
+
+      const data = await response.json();
+
+      if (data.success && data.user && data.token) {
+        // Store token and user data
+        localStorage.setItem('auth_token', data.token);
+        localStorage.setItem('user_data', JSON.stringify(data.user));
+        
+        setAuthState({
+          user: data.user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+        
+        return { success: true };
+      } else {
+        setAuthState(prev => ({ ...prev, isLoading: false }));
+        return { success: false, error: data.error || 'Signup failed' };
+      }
     } catch (error) {
+      console.error('Signup error:', error);
       setAuthState(prev => ({ ...prev, isLoading: false }));
-      return { success: false, error: 'Signup failed' };
+      return { success: false, error: 'Network error. Please try again.' };
     }
   };
 
@@ -133,10 +146,100 @@ export const useAuth = () => {
     });
   };
 
+  // Wishlist functions
+  const addToWishlist = async (productId: string) => {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return { success: false, error: 'Please login first' };
+
+    try {
+      const response = await fetch('/api/wishlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ productId }),
+      });
+
+      const data = await response.json();
+      
+      if (data.success && authState.user) {
+        // Update local user data
+        const updatedUser = {
+          ...authState.user,
+          wishlist: [...(authState.user.wishlist || []), productId],
+        };
+        localStorage.setItem('user_data', JSON.stringify(updatedUser));
+        setAuthState(prev => ({ ...prev, user: updatedUser }));
+      }
+      
+      return data;
+    } catch (error) {
+      console.error('Add to wishlist error:', error);
+      return { success: false, error: 'Network error. Please try again.' };
+    }
+  };
+
+  const removeFromWishlist = async (productId: string) => {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return { success: false, error: 'Please login first' };
+
+    try {
+      const response = await fetch('/api/wishlist', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ productId }),
+      });
+
+      const data = await response.json();
+      
+      if (data.success && authState.user) {
+        // Update local user data
+        const updatedUser = {
+          ...authState.user,
+          wishlist: (authState.user.wishlist || []).filter(id => id !== productId),
+        };
+        localStorage.setItem('user_data', JSON.stringify(updatedUser));
+        setAuthState(prev => ({ ...prev, user: updatedUser }));
+      }
+      
+      return data;
+    } catch (error) {
+      console.error('Remove from wishlist error:', error);
+      return { success: false, error: 'Network error. Please try again.' };
+    }
+  };
+
+  const getWishlist = async () => {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return { success: false, error: 'Please login first' };
+
+    try {
+      const response = await fetch('/api/wishlist', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Get wishlist error:', error);
+      return { success: false, error: 'Network error. Please try again.' };
+    }
+  };
+
   return {
     ...authState,
     login,
     signup,
     logout,
+    addToWishlist,
+    removeFromWishlist,
+    getWishlist,
   };
 }; 

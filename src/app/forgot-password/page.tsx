@@ -1,46 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import * as motion from "framer-motion/client";
 import { cn } from "@/lib/utils";
 import { integralCF, satoshi } from "@/styles/fonts";
-import { Button } from "@/components/ui/button";
-import InputGroup from "@/components/ui/input-group";
 import Link from "next/link";
 
 const ForgotPasswordPage = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [formData, setFormData] = useState({
-    email: "",
-  });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError("");
-    setSuccess("");
-    
-    try {
-      // TODO: Implement forgot password API call
-      // For now, just simulate the request
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      setSuccess("Password reset link has been sent to your email address.");
-    } catch {
-      setError("Failed to send password reset email. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-theme-primary via-theme-primary-light to-theme-secondary">
       <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
@@ -50,161 +16,80 @@ const ForgotPasswordPage = () => {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-center mb-8"
-          >
-            <h1 className={cn(integralCF.className, "text-theme-heading text-3xl sm:text-4xl font-bold mb-2")}>
-              Forgot Password?
-            </h1>
-            <p className={cn(satoshi.className, "text-theme-heading/70 text-sm sm:text-base leading-relaxed")}>
-              Enter your email address and we&apos;ll send you a link to reset your password.
-            </p>
-          </motion.div>
+          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 overflow-hidden">
+            <div className="px-6 sm:px-8 py-8 sm:py-10">
+              {/* Header */}
+              <div className="text-center mb-8">
+                <Link
+                  href="/"
+                  className={cn([
+                    integralCF.className,
+                    "text-2xl sm:text-3xl mb-2 inline-block tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
+                  ])}
+                  style={{
+                    background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
+                    backgroundSize: "200% 100%",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  NAZAAKAT
+                </Link>
+                <h1 className={cn([satoshi.className, "text-xl sm:text-2xl font-bold text-theme-heading mt-4"])}>
+                  Password Reset Unavailable
+                </h1>
+                <p className={cn([satoshi.className, "text-theme-heading/60 text-sm mt-2"])}>
+                  For security reasons, password reset is currently not available.
+                </p>
+              </div>
 
-          <form onSubmit={handleSubmit} className="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div className="space-y-6">
-              {/* Email Input */}
+              {/* Info Message */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                <label
-                  className={cn(
-                    satoshi.className,
-                    "block text-theme-heading font-medium mb-2 text-sm"
-                  )}
-                >
-                  Email Address
-                </label>
-                <InputGroup className="bg-white/50 border border-theme-primary-dark/20 focus-within:border-theme-heading/40 focus-within:bg-white/70">
-                  <InputGroup.Text>
-                    <svg
-                      className="w-5 h-5 text-theme-heading/60"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
-                      />
-                    </svg>
-                  </InputGroup.Text>
-                  <InputGroup.Input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="bg-transparent text-theme-heading placeholder:text-theme-heading/50"
-                  />
-                </InputGroup>
-              </motion.div>
-
-              {/* Success Message */}
-              {success && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-green-600 text-sm text-center bg-green-50 border border-green-200 rounded-lg p-3"
-                >
-                  {success}
-                </motion.div>
-              )}
-
-              {/* Error Message */}
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-red-500 text-sm text-center bg-red-50 border border-red-200 rounded-lg p-3"
-                >
-                  {error}
-                </motion.div>
-              )}
-
-              {/* Send Reset Link Button */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
+                className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg"
               >
-                <Button
-                  type="submit"
-                  disabled={isLoading}
-                  className={cn(
-                    satoshi.className,
-                    "w-full h-12 bg-theme-heading hover:bg-theme-heading/90 text-white font-medium text-base rounded-full transition-all duration-300 transform hover:scale-105 focus:scale-105 disabled:scale-100"
-                  )}
-                >
-                  {isLoading ? (
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                    />
-                  ) : (
-                    "Send Reset Link"
-                  )}
-                </Button>
+                <div className="flex">
+                  <div className="flex-shrink-0">
+                    <svg className="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm font-medium text-blue-800">
+                      Need help with your account?
+                    </p>
+                    <p className="text-xs text-blue-600 mt-1">
+                      Please contact support or create a new account if you've forgotten your password.
+                    </p>
+                  </div>
+                </div>
               </motion.div>
 
-              {/* Back to Login Link */}
+              {/* Action Buttons */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-                className="text-center mt-6"
+                transition={{ delay: 0.2 }}
+                className="space-y-4"
               >
-                <p className={cn(satoshi.className, "text-theme-heading/70 text-sm")}>
-                  Remember your password?{" "}
-                  <Link
-                    href="/login"
-                    className="text-theme-sub-heading hover:text-theme-heading font-medium transition-colors duration-200"
-                  >
-                    Back to Login
-                  </Link>
-                </p>
+                <Link
+                  href="/login"
+                  className="w-full bg-gradient-to-r from-theme-primary to-theme-primary-dark hover:from-theme-primary-dark hover:to-theme-primary text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] shadow-lg text-center block"
+                >
+                  Back to Login
+                </Link>
+                
+                <Link
+                  href="/signup"
+                  className="w-full bg-white hover:bg-gray-50 text-theme-primary border-2 border-theme-primary font-semibold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] text-center block"
+                >
+                  Create New Account
+                </Link>
               </motion.div>
             </div>
-          </form>
-
-          {/* Back to Home Link */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-center mt-6"
-          >
-            <Link
-              href="/"
-              className={cn(
-                satoshi.className,
-                "inline-flex items-center text-theme-heading/60 hover:text-theme-heading transition-colors duration-200 text-sm"
-              )}
-            >
-              <svg
-                className="w-4 h-4 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              Back to Home
-            </Link>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </div>

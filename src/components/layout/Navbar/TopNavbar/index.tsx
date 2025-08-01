@@ -229,6 +229,12 @@ const TopNavbar = () => {
                     Profile
                   </Link>
                   <Link
+                    href="/cart"
+                    className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
+                  >
+                    My Wishlist
+                  </Link>
+                  <Link
                     href="/orders"
                     className="block px-3 py-2 text-sm text-theme-heading hover:bg-theme-primary-light rounded-md transition-colors"
                   >

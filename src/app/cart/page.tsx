@@ -1,24 +1,94 @@
 "use client";
 
 import BreadcrumbCart from "@/components/cart-page/BreadcrumbCart";
-import ProductCard from "@/components/cart-page/ProductCard";
+import WishlistCard from "@/components/cart-page/WishlistCard";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { integralCF } from "@/styles/fonts";
-import React from "react";
-import { RootState } from "@/lib/store";
-import { useAppSelector } from "@/lib/hooks/redux";
+import React, { useEffect } from "react";
 import Link from "next/link";
+import { useAuth } from "@/lib/hooks/useAuth";
+import { useWishlist } from "@/lib/hooks/useWishlist";
+import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 
 export default function CartPage() {
-  const { cart } = useAppSelector(
-    (state: RootState) => state.carts
-  );
+  const { isAuthenticated, user } = useAuth();
+  const { wishlistItems, isLoading, error, fetchWishlist } = useWishlist();
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!isAuthenticated) {
+      // You might want to redirect to login page
+      // router.push('/login');
+    }
+  }, [isAuthenticated]);
+
+  if (!isAuthenticated) {
+    return (
+      <main className="pb-20">
+        <div className="max-w-frame mx-auto px-4 xl:px-0">
+          <div className="flex items-center flex-col text-gray-600 mt-32">
+            <svg
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="text-6xl text-gray-300 mb-4"
+            >
+              <path
+                d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 7C13.1 7 14 7.9 14 9S13.1 11 12 11 10 10.1 10 9 10.9 7 12 7ZM18 9C18 13.25 15.39 17 12 17.5C8.61 17 6 13.25 6 9L12 2L18 9Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className="block mb-4 text-lg font-medium">Please login to view your wishlist</span>
+            <div className="flex gap-4">
+              <Button className="rounded-full" asChild>
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button variant="outline" className="rounded-full" asChild>
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <main className="pb-20">
+        <div className="max-w-frame mx-auto px-4 xl:px-0">
+          <div className="flex items-center justify-center mt-32">
+            <SpinnerbLoader className="w-12 h-12 border-4 border-theme-primary-dark border-t-transparent" />
+            <span className="ml-4 text-theme-heading">Loading your wishlist...</span>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="pb-20">
+        <div className="max-w-frame mx-auto px-4 xl:px-0">
+          <div className="flex items-center flex-col text-red-600 mt-32">
+            <span className="block mb-4 text-lg font-medium">Error loading wishlist</span>
+            <span className="block mb-4 text-sm">{error}</span>
+            <Button onClick={fetchWishlist} className="rounded-full">
+              Try Again
+            </Button>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="pb-20">
       <div className="max-w-frame mx-auto px-4 xl:px-0">
-        {cart && cart.items.length > 0 ? (
+        {wishlistItems && wishlistItems.length > 0 ? (
           <>
             <BreadcrumbCart />
             <h2
@@ -31,13 +101,13 @@ export default function CartPage() {
             </h2>
             <div className="flex items-center justify-between mb-6">
               <span className="text-sm md:text-base text-black/60">
-                {cart?.items.length || 0} {(cart?.items.length || 0) === 1 ? 'item' : 'items'} in your wishlist
+                {wishlistItems?.length || 0} {(wishlistItems?.length || 0) === 1 ? 'item' : 'items'} in your wishlist
               </span>
             </div>
             <div className="w-full p-3.5 md:px-6 flex-col space-y-4 md:space-y-6 rounded-[20px] border border-black/10">
-              {cart?.items.map((product, idx, arr) => (
-                <React.Fragment key={idx}>
-                  <ProductCard data={product} />
+              {wishlistItems?.map((product, idx, arr) => (
+                <React.Fragment key={product._id}>
+                  <WishlistCard data={product} />
                   {arr.length - 1 !== idx && (
                     <hr className="border-t-black/10" />
                   )}
