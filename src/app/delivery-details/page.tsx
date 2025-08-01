@@ -134,59 +134,9 @@ export default function DeliveryDetails() {
           </div>
         </div>
 
-        {/* Important Information */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
-            <div className="flex items-center mb-4">
-              <FaMapMarkerAlt className="text-2xl mr-3 text-theme-heading" />
-              <h3 className="text-xl font-semibold text-theme-heading">Delivery Areas</h3>
-            </div>
-            <p className="text-theme-sub-heading mb-4">We deliver to all major cities and towns across the country. Remote areas may have extended delivery times.</p>
-            <ul className="text-sm text-theme-sub-heading space-y-1">
-              <li>• All 50 states</li>
-              <li>• Major metropolitan areas</li>
-              <li>• Rural and remote locations</li>
-              <li>• International shipping available</li>
-            </ul>
-          </div>
+        {/* Important Information section removed as requested */}
 
-          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
-            <div className="flex items-center mb-4">
-              <FaShieldAlt className="text-2xl mr-3 text-theme-heading" />
-              <h3 className="text-xl font-semibold text-theme-heading">Package Protection</h3>
-            </div>
-            <p className="text-theme-sub-heading mb-4">Your handcrafted jewellery is carefully packaged to ensure it arrives in perfect condition.</p>
-            <ul className="text-sm text-theme-sub-heading space-y-1">
-              <li>• Protective packaging</li>
-              <li>• Insurance included</li>
-              <li>• Fragile item handling</li>
-              <li>• Weather-resistant materials</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Tracking Information */}
-        <div className="bg-theme-primary-light p-8 rounded-lg text-center">
-          <h2 className={cn([
-            integralCF.className,
-            "text-2xl md:text-3xl mb-4 text-theme-heading"
-          ])}>
-            Track Your Order
-          </h2>
-          <p className="text-theme-sub-heading mb-6">Enter your tracking number to get real-time updates on your delivery</p>
-          <div className="max-w-md mx-auto">
-            <div className="flex">
-              <input 
-                type="text" 
-                placeholder="Enter tracking number"
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-l focus:outline-none focus:ring-2 focus:ring-black"
-              />
-              <button className="bg-black text-white px-6 py-3 rounded-r hover:bg-gray-800 transition-colors">
-                Track
-              </button>
-            </div>
-          </div>
-        </div>
+        {/* Tracking Information removed as requested */}
       </div>
     </main>
   );
