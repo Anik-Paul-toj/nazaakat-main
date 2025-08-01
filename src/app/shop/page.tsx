@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import BreadcrumbShop from "@/components/shop-page/BreadcrumbShop";
 import {
@@ -32,7 +31,7 @@ export default function ShopPage() {
   const searchParams = useSearchParams();
   const category = searchParams.get('category');
   const searchQuery = searchParams.get('search');
-  const { products, loading, error } = useProducts(category || undefined, searchQuery || undefined);
+  const { products, loading } = useProducts(category || undefined, searchQuery || undefined);
   
   // Filter products based on category
   const getFilteredProducts = (): Product[] => {
@@ -113,7 +112,7 @@ export default function ShopPage() {
               <div className="text-center py-20">
                 {searchQuery ? (
                   <>
-                    <p className="text-gray-500 text-lg mb-4">No products found for "{searchQuery}"</p>
+                    <p className="text-gray-500 text-lg mb-4">No products found for &ldquo;{searchQuery}&rdquo;</p>
                     <p className="text-gray-400">Try searching with different keywords</p>
                   </>
                 ) : (

@@ -16,7 +16,10 @@ export const useProducts = (category?: string, searchQuery?: string) => {
         setError(null);
         
         // Build parameters object
-        const params: any = {};
+        const params: {
+          search?: string;
+          tag?: string;
+        } = {};
         if (searchQuery) {
           params.search = searchQuery;
         }
@@ -36,8 +39,8 @@ export const useProducts = (category?: string, searchQuery?: string) => {
         const adminProducts = await getProducts(params);
         const transformedProducts = adminProducts.map(transformAdminProduct);
         setProducts(transformedProducts);
-      } catch (err) {
-        console.error('Failed to fetch products:', err);
+      } catch (error) {
+        console.error('Failed to fetch products:', error);
         setError('Failed to load products from admin portal');
         // Don't set loading to false immediately, let it timeout
       } finally {
@@ -83,7 +86,7 @@ export const useProducts = (category?: string, searchQuery?: string) => {
         const transformedProducts = adminProducts.map(transformAdminProduct);
         setProducts(transformedProducts);
         setLoading(false);
-      }).catch(err => {
+      }).catch(() => {
         setError('Failed to refresh products');
         setLoading(false);
       });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getProducts, getRelatedProducts, transformAdminProduct } from '../api';
+import { getProducts, transformAdminProduct } from '../api';
 import { Product } from '@/types/product.types';
 
 export const useRelatedProducts = (currentProduct?: Product, limit: number = 4) => {
@@ -20,36 +20,13 @@ export const useRelatedProducts = (currentProduct?: Product, limit: number = 4) 
         setLoading(true);
         setError(null);
         
-        // Try optimized API call first (if backend supports related products endpoint)
-        let adminProducts;
-        try {
-          if (currentProduct.adminId) {
-            // Calculate price range (±30%)
-            const priceRange = {
-              min: Math.floor(currentProduct.price * 0.7),
-              max: Math.ceil(currentProduct.price * 1.3)
-            };
-            
-            adminProducts = await getRelatedProducts(currentProduct.adminId, {
-              tag: currentProduct.tag,
-              color: currentProduct.color,
-              priceRange,
-              limit: limit * 2 // Get more to have better selection
-            });
-          }
-        } catch (apiError) {
-          console.log('Related products API not available, falling back to general fetch');
-        }
-        
-        // Fallback to getting all products and filtering locally
-        if (!adminProducts || adminProducts.length === 0) {
-          adminProducts = await getProducts();
-        }
+        // Get all products and filter locally
+        const adminProducts = await getProducts();
         
         const transformedProducts = adminProducts.map(transformAdminProduct);
         
         // Filter out the current product and find related ones
-        let related = transformedProducts.filter(product => 
+        const related = transformedProducts.filter(product => 
           product.adminId !== currentProduct.adminId && 
           product.id !== currentProduct.id
         );
@@ -128,7 +105,7 @@ export const useRelatedProducts = (currentProduct?: Product, limit: number = 4) 
     };
 
     fetchRelatedProducts();
-  }, [currentProduct?.adminId, currentProduct?.id, currentProduct?.tag, currentProduct?.color, currentProduct?.price, limit]);
+  }, [currentProduct, limit]); // Added currentProduct to dependencies
 
   return {
     relatedProducts,

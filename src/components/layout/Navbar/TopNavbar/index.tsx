@@ -17,7 +17,6 @@ import InputGroup from "@/components/ui/input-group";
 import ResTopNavbar from "./ResTopNavbar";
 import CartBtn from "./CartBtn";
 import { useAuth } from "@/lib/hooks/useAuth";
-import * as motion from "framer-motion/client";
 
 const data: NavMenu = [
   {
