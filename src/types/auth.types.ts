@@ -6,6 +6,11 @@ export interface User {
   lastName: string;
   email: string;
   password: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
   wishlist: ObjectId[];
   createdAt: Date;
   updatedAt: Date;
@@ -16,8 +21,24 @@ export interface UserPublic {
   firstName: string;
   lastName: string;
   email: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
   wishlist: string[];
   createdAt: Date;
+  updatedAt?: Date;
+}
+
+export interface ProfileUpdateRequest {
+  firstName: string;
+  lastName: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
 }
 
 export interface LoginRequest {

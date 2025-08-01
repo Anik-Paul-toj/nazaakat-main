@@ -7,7 +7,14 @@ interface User {
   email: string;
   firstName?: string;
   lastName?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
   wishlist?: string[];
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 interface AuthState {
@@ -233,11 +240,20 @@ export const useAuth = () => {
     }
   };
 
+  const updateUserData = (updatedUser: User) => {
+    localStorage.setItem('user_data', JSON.stringify(updatedUser));
+    setAuthState(prev => ({
+      ...prev,
+      user: updatedUser,
+    }));
+  };
+
   return {
     ...authState,
     login,
     signup,
     logout,
+    updateUserData,
     addToWishlist,
     removeFromWishlist,
     getWishlist,
