@@ -97,8 +97,9 @@ const TopNavbar = () => {
   
   return (
     <nav className="sticky top-0 z-30 bg-theme-primary/95 border-b-2 border-theme-primary-dark shadow-[0_2px_12px_0_rgba(62,39,35,0.07)] backdrop-blur-md">
-      <div className="flex relative max-w-frame mx-auto items-center justify-between md:justify-start py-3 md:py-4 px-4 xl:px-0">
-        <div className="flex items-center">
+      <div className="flex relative max-w-frame mx-auto items-center py-3 md:py-4 px-4 xl:px-0">
+        {/* Left side - Logo and Mobile Menu */}
+        <div className="flex items-center flex-shrink-0">
           <div className="block md:hidden mr-4">
             <ResTopNavbar data={data} />
           </div>
@@ -106,7 +107,7 @@ const TopNavbar = () => {
             href="/"
             className={cn([
               integralCF.className,
-              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-10 tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
+              "text-2xl lg:text-[32px] mb-2 mr-3 lg:mr-6 tracking-widest drop-shadow-sm hover:text-theme-primary-darker transition-colors duration-200",
             ])}
             style={{
               background: "linear-gradient(90deg, #3E2723, #2F4F2F, #3E2723)",
@@ -119,7 +120,9 @@ const TopNavbar = () => {
             NAZAAKAT
           </Link>
         </div>
-        <NavigationMenu className="hidden md:flex mr-2 lg:mr-7">
+
+        {/* Center - Navigation Menu */}
+        <NavigationMenu className="hidden md:flex mr-2 lg:mr-4">
           <NavigationMenuList>
             {data.map((item) => (
               <React.Fragment key={item.id}>
@@ -133,8 +136,10 @@ const TopNavbar = () => {
             ))}
           </NavigationMenuList>
         </NavigationMenu>
-        <form onSubmit={handleSearch}>
-          <InputGroup className="hidden md:flex bg-theme-primary-light/80 border border-theme-primary-dark rounded-lg shadow-sm mr-3 lg:mr-10">
+
+        {/* Center-Right - Search Bar */}
+        <form onSubmit={handleSearch} className="flex-1 max-w-sm mx-2 lg:mx-4">
+          <InputGroup className="hidden md:flex bg-theme-primary-light/80 border border-theme-primary-dark rounded-lg shadow-sm">
             <InputGroup.Text>
               <Image
                 priority
@@ -149,14 +154,16 @@ const TopNavbar = () => {
               type="search"
               name="search"
               placeholder="Search for products..."
-              className="bg-transparent placeholder:text-black/40"
+              className="bg-transparent placeholder:text-black/40 text-sm"
               value={searchQuery}
               onChange={handleSearchInputChange}
               onKeyPress={handleKeyPress}
             />
           </InputGroup>
         </form>
-        <div className="flex items-center">
+
+        {/* Right side - Icons */}
+        <div className="flex items-center flex-shrink-0 ml-auto">
           <button 
             onClick={() => router.push('/shop')} 
             className="block md:hidden mr-[14px] p-1"
