@@ -15,7 +15,6 @@ import Filters from "@/components/shop-page/filters";
 import { FiSliders } from "react-icons/fi";
 import { fallbackNewArrivalsData, relatedProductData, fallbackTopSellingData } from "@/data/demoData";
 import ProductCard from "@/components/common/ProductCard";
-import { Pagination } from "@/components/ui/pagination";
 import { useProducts } from "@/lib/hooks/useProducts";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 import { Product } from "@/types/product.types";
@@ -40,7 +39,8 @@ export default function ShopPage() {
   // Update current page when URL parameter changes
   useEffect(() => {
     const page = pageParam ? parseInt(pageParam, 10) : 1;
-    setCurrentPage(page > 0 ? page : 1);
+    const validPage = page > 0 ? page : 1;
+    setCurrentPage(validPage);
   }, [pageParam]);
 
   // Reset to page 1 when category, search, or sort changes
@@ -52,7 +52,7 @@ export default function ShopPage() {
     if (searchParams.get('page')) {
       router.replace(newUrl);
     }
-  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, searchParams, pathname, router]); // Added newArrivalsParam
+  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam]);
   
   // Filter products based on category, bestsellers, and new arrivals
   const getFilteredProducts = (): Product[] => {
@@ -153,6 +153,8 @@ export default function ShopPage() {
   // Update URL with new page
   const updatePage = (page: number) => {
     if (page < 1 || page > totalPages) return;
+    
+    setCurrentPage(page);
     
     const params = new URLSearchParams(searchParams.toString());
     if (page === 1) {
@@ -278,7 +280,11 @@ export default function ShopPage() {
             {totalProducts > 0 && totalPages > 1 && (
               <>
                 <hr className="border-t-black/10" />
-                <Pagination className="justify-between">
+                <nav
+                  role="navigation"
+                  aria-label="pagination"
+                  className="mx-auto flex w-full justify-between"
+                >
                   <button
                     onClick={() => updatePage(currentPage - 1)}
                     disabled={currentPage === 1}
@@ -341,7 +347,7 @@ export default function ShopPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
-                </Pagination>
+                </nav>
               </>
             )}
           </div>

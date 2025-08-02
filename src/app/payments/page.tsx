@@ -64,7 +64,7 @@ export default function Payments() {
           ])}>
             Accepted Payment Methods
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             {/* UPI Payments Card */}
             <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center">
               <div className="bg-theme-primary-light w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -90,15 +90,6 @@ export default function Payments() {
               </div>
               <h3 className="font-semibold text-lg mb-2 text-theme-heading">Digital Wallets</h3>
               <p className="text-theme-sub-heading text-sm">PayTM, PhonePe</p>
-            </div>
-
-            {/* Cash on Delivery Card */}
-            <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center">
-              <div className="bg-theme-primary-light w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FaCreditCard className="text-xl text-theme-heading" />
-              </div>
-              <h3 className="font-semibold text-lg mb-2 text-theme-heading">Cash on Delivery</h3>
-              <p className="text-theme-sub-heading text-sm">Pay when delivered</p>
             </div>
           </div>
         </div>

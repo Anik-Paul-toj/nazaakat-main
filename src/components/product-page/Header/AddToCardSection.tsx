@@ -36,7 +36,15 @@ const AddToCardSection = ({ data }: { data: Product }) => {
   };
 
   const handleOrderNow = () => {
-    const message = `Hi! I'm interested in ordering the ${data.title}. Price: ₹${data.price}. Please let me know the availability and delivery details.`;
+    // Calculate the final price (discounted price if available, otherwise original price)
+    let finalPrice = data.price;
+    if (data.discount.percentage > 0) {
+      finalPrice = Math.round(data.price - (data.price * data.discount.percentage) / 100);
+    } else if (data.discount.amount > 0) {
+      finalPrice = data.price - data.discount.amount;
+    }
+    
+    const message = `Hi! I'm interested in ordering the ${data.title}. Price: ₹${finalPrice}. Please let me know the availability and delivery details.`;
     const whatsappURL = `https://wa.me/918240908096?text=${encodeURIComponent(message)}`;
     window.open(whatsappURL, '_blank');
   };

@@ -20,33 +20,19 @@ export default function DeliveryDetails() {
         </div>
 
         {/* Shipping Options */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 text-center">
             <div className="bg-theme-primary-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
               <FaTruck className="text-2xl text-theme-heading" />
             </div>
             <h3 className="text-xl font-semibold mb-2 text-theme-heading">Standard Shipping</h3>
             <p className="text-theme-sub-heading mb-2">3-5 Business Days</p>
-            <p className="text-2xl font-bold text-theme-heading mb-4">₹299</p>
+            <p className="text-2xl font-bold text-theme-heading mb-4">₹60</p>
                           <ul className="text-sm text-theme-sub-heading space-y-1">
                 <li>• Free on orders over ₹2000</li>
                 <li>• Tracking included</li>
                 <li>• Insurance included</li>
               </ul>
-          </div>
-
-          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 text-center">
-            <div className="bg-theme-primary-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaClock className="text-2xl text-theme-heading" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2 text-theme-heading">Express Shipping</h3>
-            <p className="text-theme-sub-heading mb-2">1-2 Business Days</p>
-            <p className="text-2xl font-bold text-theme-heading mb-4">₹599</p>
-            <ul className="text-sm text-theme-sub-heading space-y-1">
-              <li>• Priority handling</li>
-              <li>• Real-time tracking</li>
-              <li>• Signature required</li>
-            </ul>
           </div>
 
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 text-center">
