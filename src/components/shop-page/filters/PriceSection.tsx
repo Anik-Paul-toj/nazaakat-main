@@ -23,7 +23,7 @@ const PriceSection = () => {
             <Slider
               value={priceRange}
               onValueChange={setPriceRange}
-              min={0}
+              min={100}
               max={1000}
               step={50}
               label="₹"
