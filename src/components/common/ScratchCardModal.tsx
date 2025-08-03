@@ -367,9 +367,7 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
 
           {hasAlreadyScratched && (
             <div className="text-center">
-              <p className={cn(satoshi.className, "text-xs text-theme-heading opacity-70")}>
-                You can only scratch once per browser. Clear your browser data to try again.
-              </p>
+              {/* Message removed as requested */}
             </div>
           )}
         </div>
