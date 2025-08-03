@@ -43,22 +43,22 @@ export default function ShopPage() {
   useEffect(() => {
     const page = pageParam ? parseInt(pageParam, 10) : 1;
     const validPage = page > 0 ? page : 1;
-    if (currentPage !== validPage) {
-      setCurrentPage(validPage);
-    }
-  }, [pageParam, currentPage]);
+    setCurrentPage(validPage);
+  }, [pageParam]);
 
-  // When filters change, reset to page 1 by updating URL (but do not setCurrentPage directly)
+  // When filters change, reset to page 1 by updating URL
   useEffect(() => {
-    // Only reset page if not already on page 1
-    if (pageParam && pageParam !== '1') {
-      const params = new URLSearchParams(searchParams.toString());
+    // Reset to page 1 when any filter changes (except on initial load)
+    const params = new URLSearchParams(searchParams.toString());
+    const hasFilters = category || searchQuery || bestsellersParam || newArrivalsParam || minPrice || maxPrice || colorFilter;
+    
+    // Only reset page if we have filters and we're not already on page 1
+    if (hasFilters && pageParam && pageParam !== '1') {
       params.delete('page');
       const newUrl = `${pathname}?${params.toString()}`;
       router.replace(newUrl);
     }
-    // Do not setCurrentPage(1) here, let URL param drive state
-  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, pathname, router, pageParam]);
+  }, [category, searchQuery, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, pathname, router]);
   
   // Filter products based on category, bestsellers, new arrivals, price, and color
   const getFilteredProducts = (): Product[] => {
@@ -359,7 +359,7 @@ export default function ShopPage() {
                     ))}
                     
                     {/* Show ellipsis and last page if needed */}
-                    {totalPages > 5 && currentPage < totalPages - 2 && (
+                    {totalPages > 5 && getPageNumbers()[getPageNumbers().length - 1] < totalPages && (
                       <>
                         <span className="flex h-9 w-9 items-center justify-center text-black/50 font-medium text-sm">
                           <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
