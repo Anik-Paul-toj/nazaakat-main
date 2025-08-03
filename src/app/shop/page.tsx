@@ -46,7 +46,7 @@ export default function ShopPage() {
     if (currentPage !== validPage) {
       setCurrentPage(validPage);
     }
-  }, [pageParam]);
+  }, [pageParam, currentPage]);
 
   // When filters change, reset to page 1 by updating URL (but do not setCurrentPage directly)
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function ShopPage() {
       router.replace(newUrl);
     }
     // Do not setCurrentPage(1) here, let URL param drive state
-  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, searchParams, pathname, router, pageParam]);
+  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, pathname, router, pageParam]);
   
   // Filter products based on category, bestsellers, new arrivals, price, and color
   const getFilteredProducts = (): Product[] => {
