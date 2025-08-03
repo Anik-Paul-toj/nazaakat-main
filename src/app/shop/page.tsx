@@ -307,7 +307,7 @@ export default function ShopPage() {
                 ) : (
                   <>
                     <p className="text-gray-500 text-lg mb-4">No products found in this category</p>
-                    <p className="text-gray-400">Try adding products through the admin portal</p>
+                    <p className="text-gray-400">Sorry, no products are available at the moment.</p>
                   </>
                 )}
               </div>
