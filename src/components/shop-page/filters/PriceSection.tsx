@@ -24,7 +24,7 @@ const PriceSection = () => {
               value={priceRange}
               onValueChange={setPriceRange}
               min={0}
-              max={10000}
+              max={1000}
               step={50}
               label="₹"
             />
