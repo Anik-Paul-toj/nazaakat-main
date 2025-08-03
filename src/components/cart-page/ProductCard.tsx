@@ -10,6 +10,8 @@ import {
   remove,
 } from "@/lib/features/carts/cartsSlice";
 import { useAppDispatch } from "@/lib/hooks/redux";
+import { outfit } from "@/styles/fonts";
+import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
   data: CartItem;
@@ -37,7 +39,10 @@ const ProductCard = ({ data }: ProductCardProps) => {
         <div className="flex items-center justify-between">
           <Link
             href={`/shop/product/${data.id}/${data.name.split(" ").join("-")}`}
-            className="text-theme-heading font-bold text-base xl:text-xl"
+            className={cn([
+              outfit.className,
+              "text-theme-heading font-black text-base xl:text-xl"
+            ])}
           >
             {data.name}
           </Link>

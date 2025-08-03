@@ -1,7 +1,7 @@
 import React from "react";
 import PhotoSection from "./PhotoSection";
 import { Product } from "@/types/product.types";
-import { integralCF } from "@/styles/fonts";
+import { outfit } from "@/styles/fonts";
 import { cn } from "@/lib/utils";
 import ColorSelection from "./ColorSelection";
 import AddToCardSection from "./AddToCardSection";
@@ -16,8 +16,8 @@ const Header = ({ data }: { data: Product }) => {
         <div>
           <h1
             className={cn([
-              integralCF.className,
-              "text-2xl md:text-[40px] md:leading-[40px] mb-5 capitalize",
+              outfit.className,
+              "text-2xl md:text-[40px] md:leading-[40px] mb-5 uppercase font-black",
             ])}
           >
             {data.title}
@@ -33,7 +33,7 @@ const Header = ({ data }: { data: Product }) => {
                 <span className="font-bold text-black/40 line-through text-2xl sm:text-[32px]">
                   ₹{data.price}
                 </span>
-                <span className="font-medium text-[10px] sm:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
+                <span className="font-bold text-[10px] sm:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
                   {`-${data.discount.percentage}%`}
                 </span>
               </>
@@ -45,7 +45,7 @@ const Header = ({ data }: { data: Product }) => {
                 <span className="font-bold text-black/40 line-through text-2xl sm:text-[32px]">
                   ₹{data.price}
                 </span>
-                <span className="font-medium text-[10px] sm:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
+                <span className="font-bold text-[10px] sm:text-xs py-1.5 px-3.5 rounded-full bg-[#FF3333]/10 text-[#FF3333]">
                   {`-₹${data.discount.amount}`}
                 </span>
               </>
@@ -55,7 +55,7 @@ const Header = ({ data }: { data: Product }) => {
               </span>
             )}
           </div>
-          <p className="text-sm sm:text-base text-black/60 mb-5">
+          <p className="text-sm sm:text-base text-black/60 mb-5 font-bold">
             {data.description || "This beautiful handcrafted resin jewelry piece is perfect for any occasion. Crafted from high-quality materials, it offers elegant design and lasting beauty."}
           </p>
           <hr className="h-[1px] border-t-black/10 mb-5" />

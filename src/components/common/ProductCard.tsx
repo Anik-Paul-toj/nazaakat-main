@@ -2,6 +2,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Product } from "@/types/product.types";
+import { outfit } from "@/styles/fonts";
+import { cn } from "@/lib/utils";
 
 type ProductCardProps = {
   data: Product;
@@ -41,7 +43,10 @@ const ProductCard = ({ data }: ProductCardProps) => {
           </div>
         )}
       </div>
-      <strong className="text-theme-heading xl:text-xl group-hover:text-theme-primary-darker transition-colors">
+      <strong className={cn([
+        outfit.className,
+        "text-theme-heading xl:text-xl group-hover:text-theme-primary-darker transition-colors font-black"
+      ])}>
         {data.title}
       </strong>
       

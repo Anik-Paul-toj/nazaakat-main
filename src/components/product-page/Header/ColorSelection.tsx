@@ -31,7 +31,7 @@ const ColorSelection = ({ product }: ColorSelectionProps) => {
 
   return (
     <div className="flex flex-col">
-      <span className="text-sm sm:text-base text-black/60 mb-4">
+      <span className="text-sm sm:text-base text-black/60 mb-4 font-bold">
         Select Colors
       </span>
       <div className="flex items-center flex-wrap gap-2">

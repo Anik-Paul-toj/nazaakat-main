@@ -12,6 +12,7 @@ const config: Config = {
       fontFamily: {
         integralCF: ["var(--font-integralCF)"],
         satoshi: ["var(--font-satoshi)"],
+        outfit: ["var(--font-outfit)"],
         comic: ["Comic Sans MS", "Comic Sans", "cursive"],
       },
       screens: {

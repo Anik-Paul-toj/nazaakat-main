@@ -18,6 +18,8 @@ import ProductCard from "@/components/common/ProductCard";
 import { useProducts } from "@/lib/hooks/useProducts";
 import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 import { Product } from "@/types/product.types";
+import { outfit } from "@/styles/fonts";
+import { cn } from "@/lib/utils";
 
 export default function ShopPage() {
   const searchParams = useSearchParams();
@@ -271,7 +273,10 @@ export default function ShopPage() {
           <div className="flex flex-col w-full space-y-5">
             <div className="flex flex-col lg:flex-row lg:justify-between">
               <div className="flex items-center justify-between">
-                <h1 className="font-bold text-2xl md:text-[32px]">{pageTitle}</h1>
+                <h1 className={cn([
+                  outfit.className,
+                  "font-black text-2xl md:text-[32px]"
+                ])}>{pageTitle}</h1>
                 <MobileFilters />
               </div>
               <div className="flex flex-col sm:items-center sm:flex-row">

@@ -6,6 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { useWishlist } from "@/lib/hooks/useWishlist";
+import { outfit } from "@/styles/fonts";
+import { cn } from "@/lib/utils";
 
 interface WishlistItem {
   _id: string;
@@ -68,7 +70,10 @@ const WishlistCard = ({ data }: WishlistCardProps) => {
               href={`/shop/product/${data._id}/${data.name.split(" ").join("-")}`}
               className="hover:text-theme-primary-dark transition-colors"
             >
-              <h3 className="font-bold text-lg sm:text-xl leading-tight text-black truncate">
+              <h3 className={cn([
+                outfit.className,
+                "font-black text-lg sm:text-xl leading-tight text-black truncate"
+              ])}>
                 {data.name}
               </h3>
             </Link>

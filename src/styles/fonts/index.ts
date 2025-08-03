@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Outfit } from "next/font/google";
 
 const integralCF = localFont({
   src: [
@@ -34,4 +35,11 @@ const satoshi = localFont({
   variable: "--font-satoshi",
 });
 
-export { integralCF, satoshi };
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--font-outfit",
+  fallback: ["sans-serif"],
+});
+
+export { integralCF, satoshi, outfit };
