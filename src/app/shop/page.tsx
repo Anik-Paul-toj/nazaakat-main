@@ -39,23 +39,26 @@ export default function ShopPage() {
   const [sortBy, setSortBy] = useState("most-popular");
   const itemsPerPage = 9; // 3x3 grid
   
-  // Update current page when URL parameter changes
+  // Set current page from URL param on mount and when pageParam changes
   useEffect(() => {
     const page = pageParam ? parseInt(pageParam, 10) : 1;
     const validPage = page > 0 ? page : 1;
-    setCurrentPage(validPage);
+    if (currentPage !== validPage) {
+      setCurrentPage(validPage);
+    }
   }, [pageParam]);
 
-  // Reset to page 1 when category, search, sort, or filters change
+  // When filters change, reset to page 1 by updating URL (but do not setCurrentPage directly)
   useEffect(() => {
-    setCurrentPage(1);
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('page');
-    const newUrl = `${pathname}?${params.toString()}`;
-    if (searchParams.get('page')) {
+    // Only reset page if not already on page 1
+    if (pageParam && pageParam !== '1') {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete('page');
+      const newUrl = `${pathname}?${params.toString()}`;
       router.replace(newUrl);
     }
-  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, searchParams, pathname, router]);
+    // Do not setCurrentPage(1) here, let URL param drive state
+  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, searchParams, pathname, router, pageParam]);
   
   // Filter products based on category, bestsellers, new arrivals, price, and color
   const getFilteredProducts = (): Product[] => {
@@ -193,21 +196,18 @@ export default function ShopPage() {
   const endIndex = startIndex + itemsPerPage;
   const currentProducts = sortedProducts.slice(startIndex, endIndex);
 
-  // Update URL with new page
+  // Update URL with new page (URL param drives currentPage)
   const updatePage = (page: number) => {
     if (page < 1 || page > totalPages) return;
-    
-    setCurrentPage(page);
-    
     const params = new URLSearchParams(searchParams.toString());
     if (page === 1) {
       params.delete('page');
     } else {
       params.set('page', page.toString());
     }
-    
     const newUrl = `${pathname}?${params.toString()}`;
     router.push(newUrl);
+    // setCurrentPage will be handled by useEffect when pageParam changes
   };
 
   // Generate page numbers for pagination
