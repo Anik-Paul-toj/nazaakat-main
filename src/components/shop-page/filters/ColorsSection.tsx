@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   Accordion,
   AccordionContent,
@@ -9,9 +9,12 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-const ColorsSection = () => {
-  const [selected, setSelected] = useState<string>("Gold");
+type ColorsSectionProps = {
+  selected: string;
+  onSelectionChange: (color: string) => void;
+};
 
+const ColorsSection: React.FC<ColorsSectionProps> = ({ selected, onSelectionChange }) => {
   const colors = [
     "Gold",
     "Silver", 
@@ -43,7 +46,7 @@ const ColorsSection = () => {
                     ? "bg-theme-primary-dark text-theme-heading border-theme-primary-dark"
                     : "bg-white text-black border-gray-300 hover:border-theme-primary-dark"
                 ])}
-                onClick={() => setSelected(color)}
+                onClick={() => onSelectionChange(color === selected ? "" : color)}
               >
                 {color}
               </button>

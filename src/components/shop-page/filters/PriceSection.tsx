@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   Accordion,
   AccordionContent,
@@ -9,9 +9,12 @@ import {
 } from "@/components/ui/accordion";
 import { Slider } from "@/components/ui/slider";
 
-const PriceSection = () => {
-  const [priceRange, setPriceRange] = useState<number[]>([50, 200]);
+type PriceSectionProps = {
+  value: number[];
+  onChange: (priceRange: number[]) => void;
+};
 
+const PriceSection: React.FC<PriceSectionProps> = ({ value, onChange }) => {
   return (
     <Accordion type="single" collapsible defaultValue="filter-price">
       <AccordionItem value="filter-price" className="border-none">
@@ -21,16 +24,16 @@ const PriceSection = () => {
         <AccordionContent className="pt-4 pb-2" contentClassName="overflow-visible">
           <div className="px-2">
             <Slider
-              value={priceRange}
-              onValueChange={setPriceRange}
+              value={value}
+              onValueChange={onChange}
               min={100}
               max={1000}
               step={50}
               label="₹"
             />
             <div className="flex justify-between mt-4 text-sm text-gray-600">
-              <span>₹{priceRange[0]}</span>
-              <span>₹{priceRange[1]}</span>
+              <span>₹{value[0]}</span>
+              <span>₹{value[1]}</span>
             </div>
           </div>
         </AccordionContent>

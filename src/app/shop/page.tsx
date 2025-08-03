@@ -28,6 +28,9 @@ export default function ShopPage() {
   const pageParam = searchParams.get('page');
   const bestsellersParam = searchParams.get('bestsellers');
   const newArrivalsParam = searchParams.get('new-arrivals');
+  const minPrice = searchParams.get('minPrice');
+  const maxPrice = searchParams.get('maxPrice');
+  const colorFilter = searchParams.get('color');
   
   const { products, loading } = useProducts(category || undefined, searchQuery || undefined);
   
@@ -43,7 +46,7 @@ export default function ShopPage() {
     setCurrentPage(validPage);
   }, [pageParam]);
 
-  // Reset to page 1 when category, search, or sort changes
+  // Reset to page 1 when category, search, sort, or filters change
   useEffect(() => {
     setCurrentPage(1);
     const params = new URLSearchParams(searchParams.toString());
@@ -52,9 +55,9 @@ export default function ShopPage() {
     if (searchParams.get('page')) {
       router.replace(newUrl);
     }
-  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam]);
+  }, [category, searchQuery, sortBy, bestsellersParam, newArrivalsParam, minPrice, maxPrice, colorFilter, searchParams, pathname, router]);
   
-  // Filter products based on category, bestsellers, and new arrivals
+  // Filter products based on category, bestsellers, new arrivals, price, and color
   const getFilteredProducts = (): Product[] => {
     let baseProducts: Product[];
     
@@ -86,6 +89,46 @@ export default function ShopPage() {
         ...fallbackNewArrivalsData.slice(1, 4),
         ...fallbackTopSellingData.slice(1, 4),
       ];
+    }
+    
+    // Apply price filter
+    if (minPrice || maxPrice) {
+      const minPriceNum = minPrice ? parseInt(minPrice) : 0;
+      const maxPriceNum = maxPrice ? parseInt(maxPrice) : Infinity;
+      
+      baseProducts = baseProducts.filter(product => {
+        const finalPrice = product.discount?.percentage 
+          ? product.price * (1 - product.discount.percentage / 100) 
+          : product.price;
+        return finalPrice >= minPriceNum && finalPrice <= maxPriceNum;
+      });
+    }
+    
+    // Apply color filter
+    if (colorFilter) {
+      baseProducts = baseProducts.filter(product => {
+        // Check if product has color information (you may need to add this to your product type)
+        // For now, we'll do a simple title/description search
+        const productText = `${product.title} ${product.description || ''}`.toLowerCase();
+        const searchColor = colorFilter.toLowerCase().replace(' ', '');
+        
+        // Handle common color variations
+        const colorMap: { [key: string]: string[] } = {
+          'gold': ['gold', 'golden'],
+          'silver': ['silver', 'sterling'],
+          'rosegold': ['rose gold', 'rose-gold', 'rosegold', 'pink gold'],
+          'whitegold': ['white gold', 'white-gold', 'whitegold'],
+          'black': ['black', 'onyx', 'dark'],
+          'brown': ['brown', 'bronze', 'copper'],
+          'green': ['green', 'emerald'],
+          'blue': ['blue', 'sapphire'],
+          'pink': ['pink', 'rose'],
+          'purple': ['purple', 'amethyst', 'violet']
+        };
+        
+        const searchTerms = colorMap[searchColor] || [colorFilter.toLowerCase()];
+        return searchTerms.some(term => productText.includes(term));
+      });
     }
     
     return baseProducts;
