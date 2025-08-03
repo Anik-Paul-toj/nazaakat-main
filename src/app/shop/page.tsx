@@ -206,7 +206,7 @@ export default function ShopPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <SpinnerbLoader className="w-12 h-12 border-4 border-theme-primary-dark border-t-transparent mx-auto mb-4" />
-          <p className="text-theme-heading">Loading beautiful jewellery...</p>
+          <p className="text-theme-heading">Give it a sec - You'll stare</p>
         </div>
       </div>
     );
