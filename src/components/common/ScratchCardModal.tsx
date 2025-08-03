@@ -40,7 +40,7 @@ const ScratchCardModal: React.FC<ScratchCardModalProps> = ({ isOpen, onClose }) 
         setIsScratched(true);
       } else {
         // First time user - determine if user wins (30% chance)
-        const wins = Math.random() < 0.3;
+        const wins = Math.random() < 0.85;
         setHasWon(wins);
         if (wins) {
           setCouponCode("WEBLAUNCH5");
