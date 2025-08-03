@@ -91,7 +91,7 @@ const Header = () => {
                 <AnimatedCounter from={0} to={3000} />+
               </span>
               <span className="text-xs xl:text-base text-theme-sub-heading text-nowrap">
-                Happy Customers
+                Sales Till Date
               </span>
             </div>
           </motion.div>
