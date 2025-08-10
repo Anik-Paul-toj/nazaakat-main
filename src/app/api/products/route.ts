@@ -95,16 +95,31 @@ export async function GET(request: NextRequest) {
     const count = await collection.countDocuments(query);
 
     // Transform products for response
-    const transformedProducts = products.map(product => ({
-      ...product,
-      _id: product._id.toString(),
-      discountPercentage: Math.round(((product.mrp - product.discountedPrice) / product.mrp) * 100)
-    }));
+    const transformedProducts = products.map(product => {
+      // Handle flexible field names for pricing
+      const actualPrice = product.discountedPrice ?? product.price ?? product.mrp;
+      const discountAmount = product.mrp - actualPrice;
+      const discountPercentage = discountAmount > 0 ? Math.round((discountAmount / product.mrp) * 100) : 0;
+      
+      return {
+        ...product,
+        _id: product._id.toString(),
+        discountedPrice: actualPrice,
+        discountPercentage: discountPercentage
+      };
+    });
 
     return NextResponse.json({
       success: true,
       data: transformedProducts,
       count: count
+    }, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
+        'Surrogate-Control': 'no-store',
+      }
     });
 
   } catch (error) {

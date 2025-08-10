@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { apiService, transformAdminProduct } from '../api';
 import { Product } from '@/types/product.types';
 
@@ -9,50 +9,90 @@ export const useProducts = (category?: string, searchQuery?: string) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
+  const fetchProducts = useCallback(async (showLoading: boolean = true) => {
+    try {
+      if (showLoading) {
         setLoading(true);
-        setError(null);
-        
-        // Build parameters object
-        const params: {
-          search?: string;
-          tag?: string;
-        } = {};
-        if (searchQuery) {
-          params.search = searchQuery;
+      }
+      setError(null);
+      
+      // Build parameters object
+      const params: {
+        search?: string;
+        tag?: string;
+      } = {};
+      if (searchQuery) {
+        params.search = searchQuery;
+      }
+      if (category) {
+        const categoryMap: { [key: string]: string } = {
+          'pendant': 'Pendant',
+          'bracelets': 'Bracelets', 
+          'jhumkas': 'Jhumkas',
+          'others': 'Others'
+        };
+        const tagFilter = categoryMap[category.toLowerCase()];
+        if (tagFilter) {
+          params.tag = tagFilter;
         }
-        if (category) {
-          const categoryMap: { [key: string]: string } = {
-            'pendant': 'Pendant',
-            'bracelets': 'Bracelets', 
-            'jhumkas': 'Jhumkas',
-            'others': 'Others'
-          };
-          const tagFilter = categoryMap[category.toLowerCase()];
-          if (tagFilter) {
-            params.tag = tagFilter;
-          }
+      }
+      
+      // Add cache-busting parameter
+      const url = new URL('/api/products', window.location.origin);
+      Object.entries(params).forEach(([key, value]) => {
+        if (value) url.searchParams.set(key, value);
+      });
+      url.searchParams.set('t', Date.now().toString());
+      
+      const response = await fetch(url.toString(), {
+        headers: {
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache'
         }
-        
-        const adminProducts = await apiService.getProducts(params);
-        const transformedProducts = adminProducts.map(transformAdminProduct);
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const result = await response.json();
+      if (result.success && result.data) {
+        const transformedProducts = result.data.map(transformAdminProduct);
         setProducts(transformedProducts);
-      } catch (error) {
-        console.error('Failed to fetch products:', error);
-        setError('Failed to load products from admin portal');
-        // Don't set loading to false immediately, let it timeout
-      } finally {
-        // Set loading to false after a short delay to show fallback data
-        setTimeout(() => {
-          setLoading(false);
-        }, 2000); // 2 second timeout
+      } else {
+        throw new Error(result.message || 'Failed to fetch products');
+      }
+    } catch (error) {
+      console.error('Failed to fetch products:', error);
+      setError('Failed to load products from admin portal');
+      // Don't reset products array, keep existing data if any
+    } finally {
+      if (showLoading) {
+        setLoading(false);
+      }
+    }
+  }, [category, searchQuery]);
+
+  // Initial fetch
+  useEffect(() => {
+    fetchProducts(true);
+  }, [fetchProducts]);
+
+  // Refresh when window regains focus (user returns to tab)
+  useEffect(() => {
+    const handleFocus = () => {
+      // Only refresh if it's been more than 10 seconds since last fetch
+      const now = Date.now();
+      const lastFetchTime = localStorage.getItem('lastProductFetch');
+      if (!lastFetchTime || now - parseInt(lastFetchTime) > 10000) {
+        localStorage.setItem('lastProductFetch', now.toString());
+        fetchProducts(false); // Silent refresh
       }
     };
 
-    fetchProducts();
-  }, [category, searchQuery]);
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [fetchProducts]);
 
   // Get new arrivals (latest products)
   const getNewArrivals = () => {
@@ -73,6 +113,10 @@ export const useProducts = (category?: string, searchQuery?: string) => {
     return products.filter(product => product.tag === tag);
   };
 
+  const refreshProducts = useCallback(() => {
+    fetchProducts(true);
+  }, [fetchProducts]);
+
   return {
     products,
     loading,
@@ -80,16 +124,6 @@ export const useProducts = (category?: string, searchQuery?: string) => {
     newArrivals: getNewArrivals(),
     topSelling: getTopSelling(),
     getProductsByTag,
-    refreshProducts: () => {
-      setLoading(true);
-      apiService.getProducts().then(adminProducts => {
-        const transformedProducts = adminProducts.map(transformAdminProduct);
-        setProducts(transformedProducts);
-        setLoading(false);
-      }).catch(() => {
-        setError('Failed to refresh products');
-        setLoading(false);
-      });
-    }
+    refreshProducts,
   };
 }; 

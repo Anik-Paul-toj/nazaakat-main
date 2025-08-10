@@ -57,13 +57,21 @@ export default function ProductPage({
         // If not found in static data, try API (for MongoDB products)
         if (/^[0-9a-fA-F]{24}$/.test(productId)) {
           // Only try API if it looks like a MongoDB ObjectId
-          const response = await fetch(`/api/products/${productId}`);
+          const response = await fetch(`/api/products/${productId}?t=${Date.now()}`, {
+            headers: {
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache'
+            }
+          });
           if (response.ok) {
             const result = await response.json();
             if (result.success && result.data) {
               console.log('API Product Data:', result.data); // Debug log
               
               // Transform API product to match our Product type
+              const actualPrice = result.data.discountedPrice ?? result.data.price ?? result.data.mrp;
+              const discountAmount = result.data.mrp - actualPrice;
+              
               const apiProduct: Product = {
                 id: Number(result.data._id.slice(-6)) || Math.floor(Math.random() * 1000000), // Generate numeric ID from ObjectId
                 adminId: result.data._id,

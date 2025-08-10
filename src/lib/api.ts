@@ -11,7 +11,8 @@ export interface AdminProduct {
   tag: 'Pendant' | 'Bracelets' | 'Jhumkas' | 'Others';
   bestSelling: boolean;
   mrp: number;
-  discountedPrice: number;
+  discountedPrice?: number;
+  price?: number; // Alternative field name for discounted price
   description: string;
   photos: Array<{
     public_id: string;
@@ -23,7 +24,7 @@ export interface AdminProduct {
     format: string;
     resource_type: string;
   }>;
-  discountPercentage: number;
+  discountPercentage?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -37,20 +38,30 @@ export interface ApiResponse<T> {
 
 // Transform admin product to frontend product format
 export const transformAdminProduct = (adminProduct: AdminProduct) => {
+  // Handle flexible field names - support both discountedPrice and price fields
+  const actualPrice = adminProduct.discountedPrice ?? adminProduct.price ?? adminProduct.mrp;
+  
+  // Calculate discount percentage if not provided
+  const discountAmount = adminProduct.mrp - actualPrice;
+  const calculatedDiscountPercentage = adminProduct.discountPercentage ?? 
+    (discountAmount > 0 ? Math.round((discountAmount / adminProduct.mrp) * 100) : 0);
+
   return {
     id: parseInt(adminProduct._id.slice(-6), 16) || Math.floor(Math.random() * 10000),
     title: adminProduct.name,
     srcUrl: adminProduct.photos[0]?.secure_url || adminProduct.photos[0]?.url || '/images/Demo.jpg',
-    gallery: adminProduct.photos.map(photo => photo.secure_url || photo.url),
-    price: adminProduct.mrp,
+    gallery: adminProduct.photos.length > 0 
+      ? adminProduct.photos.map(photo => photo.secure_url || photo.url)
+      : ['/images/Demo.jpg'],
+    price: adminProduct.mrp, // Original MRP
     discount: {
-      amount: adminProduct.mrp - adminProduct.discountedPrice,
-      percentage: adminProduct.discountPercentage,
+      amount: discountAmount,
+      percentage: calculatedDiscountPercentage,
     },
     rating: 4.5, // Default rating
     color: adminProduct.color,
     tag: adminProduct.tag,
-    bestSelling: adminProduct.bestSelling,
+    bestSelling: adminProduct.bestSelling || false,
     description: adminProduct.description,
     adminId: adminProduct._id,
   };
@@ -86,6 +97,8 @@ class ApiService {
       const response = await fetch(`${this.baseUrl}${endpoint}`, {
         headers: {
           'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache',
           ...options?.headers,
         },
         ...options,
@@ -117,6 +130,9 @@ class ApiService {
     if (params?.bestSelling) queryParams.append('bestSelling', 'true');
     if (params?.sort) queryParams.append('sort', params.sort);
     if (params?.limit) queryParams.append('limit', params.limit.toString());
+    
+    // Add cache-busting parameter
+    queryParams.append('t', Date.now().toString());
 
     const endpoint = `/products${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
     const response = await this.request<AdminProduct[]>(endpoint);

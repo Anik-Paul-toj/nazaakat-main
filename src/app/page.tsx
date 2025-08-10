@@ -10,7 +10,7 @@ import SpinnerbLoader from "@/components/ui/SpinnerbLoader";
 import { fallbackNewArrivalsData, fallbackTopSellingData, reviewsData } from "@/data/demoData";
 
 export default function Home() {
-  const { newArrivals, topSelling, loading, error } = useProducts();
+  const { newArrivals, topSelling, loading, error, refreshProducts } = useProducts();
 
   // Use admin data if available, otherwise fallback to demo data
   const displayNewArrivals = newArrivals.length > 0 ? newArrivals : fallbackNewArrivalsData;
